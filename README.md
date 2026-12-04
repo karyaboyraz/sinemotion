@@ -150,18 +150,15 @@ Early (0.1), used in one production pipeline so far.
 
 ## License
 
-Copyright (C) 2026 karyaboyraz. sinemotion is free software under the
-[GNU Affero General Public License v3.0 only](LICENSE) (AGPL-3.0-only).
+sinemotion is **source-available** under the [PolyForm Small Business License 1.0.0](LICENSE).
+Copyright (C) 2026 karyaboyraz.
 
-- **Videos you render are yours.** The license covers sinemotion's code, not your compositions'
-  output. Rendering a video with sinemotion puts no license on the video.
-- **Free for everyone who stays open.** Use it, change it, ship it: if you distribute a modified
-  sinemotion, or let people use it over a network (a render service, an API), you must publish your
-  source under the same license.
-- **Commercial license.** If you want to embed sinemotion in a closed-source product or run it as a
-  closed service, a commercial license is available: **sinemotion@karyaboyraz.stream**.
+- **Free** for individuals and for companies with fewer than 100 people (employees and contractors)
+  and less than USD 1M revenue in the prior year: any use, commercial included.
+- **Larger companies** need a commercial license: **sinemotion@karyaboyraz.stream**.
+- **Videos you render are yours.** The license covers sinemotion's code, not what you make with it.
 
-Contributions are accepted under the [CLA](CLA.md) so both licenses stay possible; see
+This is not an OSI open-source license. Contributions are accepted under the [CLA](CLA.md); see
 [CONTRIBUTING](CONTRIBUTING.md).
 
 Dependencies: [mediabunny](https://github.com/Vanilagy/mediabunny) (MPL-2.0), esbuild (MIT),

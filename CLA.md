@@ -9,8 +9,8 @@ these terms for every contribution You submit to sinemotion, now or later.
 2. **Copyright license.** You grant the sinemotion maintainer (github.com/karyaboyraz) and anyone who
    receives sinemotion from them a perpetual, worldwide, non-exclusive, royalty-free, irrevocable license
    to use, reproduce, modify, publicly display, sublicense and distribute Your contribution and derivative
-   works of it, **under the GNU AGPL-3.0 and under any other license terms, including commercial
-   licenses**.
+   works of it, **under the project's license (PolyForm Small Business) and under any other license
+   terms, including commercial licenses**.
 3. **Patent license.** You grant the same recipients a perpetual, worldwide, non-exclusive, royalty-free,
    irrevocable patent license for any patent claims You can license that Your contribution, alone or
    combined with sinemotion, would infringe.
@@ -18,5 +18,5 @@ these terms for every contribution You submit to sinemotion, now or later.
    other way You like.
 5. **No warranty.** Your contribution is provided "as is", without warranties of any kind.
 
-Why: sinemotion is AGPL-3.0 for everyone. Companies that cannot meet the AGPL may buy a commercial
-license; that is only possible if every contribution may be offered under both.
+Why: sinemotion is free for individuals and small companies and licensed commercially to larger ones;
+that is only possible if every contribution may be offered under both.
