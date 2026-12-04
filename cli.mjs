@@ -28,6 +28,7 @@ options
   --audio-only                write only the mixed audio (-o x.wav / x.m4a); no GPU needed
   --remotion                  map \`import ... from 'remotion'\` to novamotion's compatible API
   --chrome <path>             Chrome 157+ executable (or env CHROME_PATH)
+  --allow-software-gl         render without a GPU (SwiftShader; slow, for servers without one)
   --keep                      keep the work directory
 env: FFMPEG_PATH (default ffmpeg), CHROME_ARGS (extra Chrome flags)`;
 
@@ -109,6 +110,9 @@ await new Promise((r) => server.listen(SERVE ? +opt('port', 7311) : 0, '127.0.0.
 const base = `http://127.0.0.1:${server.address().port}`;
 
 // ---------- browser ----------
+// startup watchdog: Chrome sometimes hangs at launch / first page with no child processes (seen on Windows); exit so the caller can retry
+const watchdog = (ms, what) => { const t = setTimeout(() => { console.error(`novamotion: ${what} did not finish in ${ms / 1000} s (Chrome hung?), exiting`); process.exit(3); }, ms); return () => clearTimeout(t); };
+let startup = watchdog(+(process.env.NM_STARTUP_TIMEOUT || 150) * 1000, 'Chrome start + first page');
 const {chromium} = await import('playwright-core');
 const chromePath = opt('chrome', process.env.CHROME_PATH) || [
 	'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable',
@@ -142,7 +146,7 @@ const openPage = async () => {
 		await p.setViewportSize({width: info.w, height: info.h});
 		return {p, ...info};
 	})();
-	if (!AUDIO_ONLY && /swiftshader|llvmpipe|basic render|warp/i.test(meta.gpu)) throw new Error(`no hardware GPU in Chrome (${meta.gpu})`);
+	if (!AUDIO_ONLY && !has('allow-software-gl') && /swiftshader|llvmpipe|basic render|warp/i.test(meta.gpu)) throw new Error(`no hardware GPU in Chrome (${meta.gpu}); pass --allow-software-gl to render on the CPU anyway (slow)`);
 	return meta;
 };
 const done = new Map();
@@ -186,13 +190,14 @@ async function still(req, res) {
 	catch (e) { res.writeHead(500, {'Content-Type': 'text/plain; charset=utf-8'}); res.end(String(e?.message || e)); }
 }
 if (SERVE) {
-	ready(); armIdle();
+	startup(); ready(); armIdle();
 	console.log(`novamotion serve: ${base}/still (Chrome ${browser.version()}, idle exit ${opt('idle', 1800)} s)`);
 	await new Promise(() => {});   // runs until the idle timer exits
 }
 
 try {
 	const first = await openPage();
+	startup();
 	const {fps, w, h} = first;
 	if (cmd === 'still') {
 		// --frame 0,45,90: one tab, several frames; -o x.png → x-<frame>.png ({frame} in -o, e.g. dir/{frame}.png, is replaced instead)
