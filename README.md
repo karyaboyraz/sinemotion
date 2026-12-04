@@ -150,4 +150,19 @@ Early (0.1), used in one production pipeline so far.
 
 ## License
 
-MIT. Dependencies: [mediabunny](https://github.com/Vanilagy/mediabunny) (MPL-2.0), esbuild (MIT), playwright-core (Apache-2.0).
+Copyright (C) 2026 karyaboyraz. novamotion is free software under the
+[GNU Affero General Public License v3.0 only](LICENSE) (AGPL-3.0-only).
+
+- **Videos you render are yours.** The license covers novamotion's code, not your compositions'
+  output. Rendering a video with novamotion puts no license on the video.
+- **Free for everyone who stays open.** Use it, change it, ship it: if you distribute a modified
+  novamotion, or let people use it over a network (a render service, an API), you must publish your
+  source under the same license.
+- **Commercial license.** If you want to embed novamotion in a closed-source product or run it as a
+  closed service, a commercial license is available: **novamotion@karyaboyraz.stream**.
+
+Contributions are accepted under the [CLA](CLA.md) so both licenses stay possible; see
+[CONTRIBUTING](CONTRIBUTING.md).
+
+Dependencies: [mediabunny](https://github.com/Vanilagy/mediabunny) (MPL-2.0), esbuild (MIT),
+playwright-core (Apache-2.0).
