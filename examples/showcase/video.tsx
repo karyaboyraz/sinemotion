@@ -1,5 +1,5 @@
 // The README demo, rendered with sinemotion: npx sinemotion render examples/showcase/video.tsx -o showcase.mp4
-// The code on the left is what draws the scene on the right: a three.js canvas plus crisp React DOM on top.
+// The code on the left is what draws the scene on the right: sine waves in three.js, driven by the frame, plus crisp React DOM on top.
 // Numbers: bench/RESULTS.md (60 s of 1080p30, RTX 3090 + Ryzen 9800X3D).
 import React, {useLayoutEffect, useRef} from 'react';
 import * as THREE from 'three';
@@ -16,7 +16,12 @@ const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const ease = {...clamp, easing: Easing.inOut(Easing.cubic)};
 
 // ---------- the scene: one studio-lit object, a shadow, a slow camera ----------
-type World = {r: THREE.WebGLRenderer; scene: THREE.Scene; cam: THREE.PerspectiveCamera; knot: THREE.Mesh};
+type World = {r: THREE.WebGLRenderer; scene: THREE.Scene; cam: THREE.PerspectiveCamera; ribbons: THREE.Mesh[]};
+
+/** The sine in sinemotion: a tube along y = sin(x), shifted by `phase` (the frame drives it). */
+const sine = (phase: number, amp = 0.55, z = 0) => new THREE.TubeGeometry(
+	new THREE.CatmullRomCurve3(Array.from({length: 64}, (_, i) => { const x = -3.2 + (6.4 * i) / 63; return new THREE.Vector3(x, Math.sin(x * 1.6 + phase) * amp * Math.cos(x * 0.45), z); })),
+	256, 0.13, 24, false);
 function build(canvas: HTMLCanvasElement): World {
 	const r = new THREE.WebGLRenderer({canvas, antialias: true, preserveDrawingBuffer: true});
 	r.setSize(W, H, false);
@@ -32,10 +37,12 @@ function build(canvas: HTMLCanvasElement): World {
 	scene.add(key);
 	const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({opacity: 0.18}));
 	floor.rotation.x = -Math.PI / 2; floor.position.y = -1.25; floor.receiveShadow = true; scene.add(floor);
-	const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(0.85, 0.3, 320, 48),
-		new THREE.MeshPhysicalMaterial({color: ACCENT, roughness: 0.22, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.08}));
-	knot.castShadow = true; scene.add(knot);
-	return {r, scene, cam, knot};
+	// three waves, one accent: the front one in the brand color, the ones behind in deeper tones of it
+	const ribbons = ['#ff6a3d', '#d9532d', '#a8401f'].map((color) => {
+		const m = new THREE.Mesh(sine(0), new THREE.MeshPhysicalMaterial({color, roughness: 0.22, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.08}));
+		m.castShadow = true; scene.add(m); return m;
+	});
+	return {r, scene, cam, ribbons};
 }
 
 const Scene = () => {
@@ -43,8 +50,7 @@ const Scene = () => {
 	const ref = useRef<HTMLCanvasElement>(null), world = useRef<World | null>(null);
 	useLayoutEffect(() => {   // runs inside the frame's flushSync, before sinemotion captures it
 		const w = (world.current ??= build(ref.current!));
-		w.knot.rotation.set(f / 70, f / 40, 0);
-		w.knot.position.y = Math.sin(f / 30) * 0.08;
+		w.ribbons.forEach((m, i) => { m.geometry.dispose(); m.geometry = sine(f / 12 + i * 0.9, 0.55 - i * 0.08, -i * 0.55); });
 		const a = interpolate(f, [0, 360], [-0.35, 0.45]);
 		w.cam.position.set(Math.sin(a) * 6.4, 1.3, Math.cos(a) * 6.4);
 		w.cam.lookAt(0, -0.1, 0);
@@ -57,7 +63,7 @@ const Scene = () => {
 const CODE: [string, string][][] = [
 	[['t', 'const '], ['v', 'f'], ['t', ' = '], ['f', 'useCurrentFrame'], ['t', '();']],
 	[['f', 'useLayoutEffect'], ['t', '(() => {']],
-	[['t', '  knot.rotation.y = '], ['v', 'f'], ['t', ' / 40;']],
+	[['t', '  ribbon.geometry = '], ['f', 'sine'], ['t', '('], ['v', 'f'], ['t', ' / 12);']],
 	[['t', '  renderer.'], ['f', 'render'], ['t', '(scene, camera);']],
 	[['t', '}, ['], ['v', 'f'], ['t', ']);']],
 	[['t', 'return <><'], ['k', 'canvas'], ['t', ' ref={ref} />']],
