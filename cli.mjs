@@ -25,6 +25,7 @@ options
   --frames <a-b>              render only frames [a, b)
   --lufs <n>                  loudness-normalize the mix (e.g. -14)
   --encoder <hardware|software>  H.264 encoder (default hardware). On many-core CPUs software can be ~2x faster
+  --qp <0-51>                 constant quality (H.264 quantizer; lower = better and bigger; default 23)
   --audio-only                write only the mixed audio (-o x.wav / x.m4a); no GPU needed
   --remotion                  map \`import ... from 'remotion'\` to sinemotion's compatible API
   --chrome <path>             Chrome 157+ executable (or env CHROME_PATH)
@@ -46,7 +47,9 @@ if (cmd === 'render' && spawnSync(FFMPEG, ['-version']).error) fail(`ffmpeg not 
 const JOBS = Math.max(1, +opt('jobs', 4));
 const AUDIO_ONLY = has('audio-only');
 const ENCODER = opt('encoder', 'hardware');   // software is often faster on many-core CPUs (measured: 9800X3D 405 fps vs RTX 3090 NVENC 215 fps at 1440p)
-if (!['hardware', 'software'].includes(ENCODER)) fail('--encoder must be hardware or software');   // run the composition only to mix its audio (no GPU, no video)
+if (!['hardware', 'software'].includes(ENCODER)) fail('--encoder must be hardware or software');
+const QP = opt('qp', '23');   // measured (bench/): 23 beats Remotion's default quality at a similar size; the encoders' own VBR undershot to ~4 Mbit/s
+if (!(/^\d+$/.test(QP) && +QP <= 51)) fail('--qp takes 0-51, e.g. --qp 23');   // run the composition only to mix its audio (no GPU, no video)
 // serve mode changes these per request (the HTTP handler below reads them at request time)
 let publicDir = entry ? path.resolve(opt('public', path.join(path.dirname(entry), 'public'))) : null;
 const propsArg = opt('props', '{}');
@@ -135,7 +138,7 @@ const openPage = async () => {
 		const p = await browser.newPage();
 		p.on('pageerror', (e) => errors.push(String(e.stack || e)));
 		p.on('console', (m) => { const t = m.text(); if (t.startsWith('NM:progress')) progress(t); else if (t.startsWith('NM:prof')) console.log('\n' + t); else if (m.type() === 'warning' && t.startsWith('sinemotion:')) warn(t); else if (m.type() === 'error') errors.push(t + (m.location()?.url ? ` (${m.location().url})` : '')); });
-		await p.goto(`${base}/?scale=${SCALE}${COMP ? '&comp=' + encodeURIComponent(COMP) : ''}${AUDIO_ONLY ? '&audio=1' : ''}${ENCODER === 'software' ? '&hw=prefer-software' : ''}${process.env.NM_QUERY ? '&' + process.env.NM_QUERY : ''}`);
+		await p.goto(`${base}/?scale=${SCALE}${COMP ? '&comp=' + encodeURIComponent(COMP) : ''}${AUDIO_ONLY ? '&audio=1' : ''}${ENCODER === 'software' ? '&hw=prefer-software' : ''}&qp=${QP}${process.env.NM_QUERY ? '&' + process.env.NM_QUERY : ''}`);
 		// a composition that throws while loading never sets window.sinemotion: stop at the first page error
 		for (const t = Date.now(); !errors.length && !(await p.evaluate(() => !!window.sinemotion)); ) {
 			if (Date.now() - t > 120000) throw new Error('the page did not load in 120 s');

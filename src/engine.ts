@@ -128,7 +128,7 @@ export type Film = {fps: number; durationInFrames: number; width: number; height
 /** Exposes window.sinemotion for the CLI: renderRange encodes [a, b) and streams Annex-B H.264 to /chunk/<job>. */
 export function install(f: Film) {
 	const GOP = 60;
-	const bitrate = f.bitrate ?? Math.round(f.width * f.height * f.fps * 0.26);   // ≈16 Mbit/s at 1080p30
+	const bitrate = f.bitrate ?? Math.round(f.width * f.height * f.fps * 0.26);   // ≈16 Mbit/s at 1080p30 (Chrome's encoders largely ignore it in VBR; --qp sets quality)
 	const gl = (f.canvas.getContext('webgl2') ?? f.canvas.getContext('webgl')) as WebGLRenderingContext | null;
 	const post = async (job: string, q: Uint8Array[]) => { const b = q.splice(0); if (b.length) await fetch('/chunk/' + job, {method: 'POST', body: new Blob(b as BlobPart[])}); };
 	(window as any).sinemotion = {
@@ -146,9 +146,12 @@ export function install(f: Film) {
 			let color: VideoColorSpaceInit | null = null;   // what the encoder really wrote (range/matrix): the CLI tags the stream with it
 			const enc = new VideoEncoder({output: (c, m) => { if (m?.decoderConfig?.colorSpace) color = m.decoderConfig.colorSpace; const x = new Uint8Array(c.byteLength); c.copyTo(x); q.push(x); }, error: (e) => { err = e; }});
 			const hevc = Q.get('codec') === 'hevc';
-			const cfg: VideoEncoderConfig = {codec: hevc ? 'hvc1.1.6.L153.B0' : 'avc1.640033', width: f.width, height: f.height, bitrate, framerate: f.fps, hardwareAcceleration: (Q.get('hw') as HardwareAcceleration) ?? 'prefer-hardware', ...(hevc ? {hevc: {format: 'annexb'}} : {avc: {format: 'annexb'}}), ...(Q.get('lat') ? {latencyMode: Q.get('lat')} : {}), ...(Q.get('bm') ? {bitrateMode: Q.get('bm')} : {})} as any;
+			const cfg: VideoEncoderConfig = {codec: hevc ? 'hvc1.1.6.L153.B0' : 'avc1.640033', width: f.width, height: f.height, bitrate, bitrateMode: (Q.has('qp') ? 'quantizer' : 'variable') as VideoEncoderBitrateMode, framerate: f.fps, hardwareAcceleration: (Q.get('hw') as HardwareAcceleration) ?? 'prefer-hardware', ...(hevc ? {hevc: {format: 'annexb'}} : {avc: {format: 'annexb'}}), ...(Q.get('lat') ? {latencyMode: Q.get('lat')} : {}), ...(Q.get('bm') ? {bitrateMode: Q.get('bm')} : {})} as any;
 			let hw = true;
 			if (!(await VideoEncoder.isConfigSupported(cfg)).supported) { cfg.hardwareAcceleration = 'no-preference'; hw = false; }
+			// constant quality (--qp) where the encoder has it; otherwise its own rate control (VBR, often far below the target bitrate)
+			let qp = Q.has('qp') ? +Q.get('qp')! : null;
+			if (qp != null && !(await VideoEncoder.isConfigSupported(cfg)).supported) { cfg.bitrateMode = 'variable'; qp = null; console.warn('sinemotion: this encoder has no constant-quality mode; --qp is ignored'); }
 			enc.configure(cfg);
 			const t0 = performance.now(), noenc = Q.has('noenc'), nocap = Q.has('nocap'), cache: VideoFrame[] = [];
 			for (const k in prof) delete prof[k];
@@ -160,7 +163,7 @@ export function install(f: Film) {
 				// nocap=yuv: frames built from I420 buffers (no canvas → YUV conversion): the encoder's own speed
 				const mk = () => Q.get('nocap') === 'yuv' ? new VideoFrame(yuv(f.width, f.height, k), {format: 'I420', codedWidth: f.width, codedHeight: f.height, ...ts}) : new VideoFrame(f.canvas, ts);
 				const vf = nocap ? (k < 30 ? (cache[k] = mk()).clone() : new VideoFrame(cache[k % 30], ts)) : new VideoFrame(f.canvas, ts);
-				if (!noenc) enc.encode(vf, {keyFrame: k % GOP === 0});
+				if (!noenc) enc.encode(vf, {keyFrame: k % GOP === 0, ...(qp != null ? (hevc ? {hevc: {quantizer: qp}} : {avc: {quantizer: qp}}) : {})} as VideoEncoderEncodeOptions);
 				vf.close();
 				t = lap('encode', t);
 				// backpressure: every queued frame holds GPU memory

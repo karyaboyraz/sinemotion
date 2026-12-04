@@ -95,6 +95,7 @@ sinemotion serve  [--port 7311] [--root <dir>] [--idle <sec>]    warm preview se
 --scale <x>           output size multiplier, e.g. 0.5 for previews
 --frames <a-b>        render frames [a, b)
 --encoder <hardware|software>  H.264 encoder (default hardware); on a 9800X3D software was ~2x faster than an RTX 3090
+--qp <0-51>           constant quality, lower = better and bigger (default 23)
 --lufs <n>            loudness-normalize the mix
 --audio-only          write only the mixed audio (-o x.wav / x.m4a); no GPU needed
 --remotion            compile `import … from 'remotion'` against sinemotion's compatible API
