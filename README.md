@@ -150,13 +150,14 @@ Early (0.1), used in one production pipeline so far.
 
 ## License
 
-sinemotion is **source-available** under the [PolyForm Small Business License 1.0.0](LICENSE).
+sinemotion is **source-available** under the [PolyForm Noncommercial License 1.0.0](LICENSE).
 Copyright (C) 2026 karyaboyraz.
 
-- **Free** for individuals and for companies with fewer than 100 people (employees and contractors)
-  and less than USD 1M revenue in the prior year: any use, commercial included.
-- **Larger companies** need a commercial license: **sinemotion@karyaboyraz.stream**.
-- **Videos you render are yours.** The license covers sinemotion's code, not what you make with it.
+- **Free for personal and noncommercial use:** learning, experiments, hobby projects, personal videos,
+  and use by schools, charities, research and public institutions.
+- **Commercial use needs a commercial license:** companies, client work, monetized channels, products
+  and services built on sinemotion. Contact **sinemotion@karyaboyraz.stream**.
+- **The license covers sinemotion's code.** It puts no license terms on the videos you make.
 
 This is not an OSI open-source license. Contributions are accepted under the [CLA](CLA.md); see
 [CONTRIBUTING](CONTRIBUTING.md).

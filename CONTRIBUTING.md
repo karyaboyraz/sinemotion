@@ -2,7 +2,7 @@
 
 Issues and pull requests are welcome.
 
-- **License.** sinemotion is source-available under PolyForm Small Business 1.0.0. Your first pull
+- **License.** sinemotion is source-available under PolyForm Noncommercial 1.0.0. Your first pull
   request asks you to sign the [Contributor License Agreement](CLA.md) with one comment; it lets your
   contribution also be offered under the commercial license (see the README).
 - **Clean room.** sinemotion's Remotion compatibility is an independent implementation. Do not copy
