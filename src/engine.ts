@@ -58,7 +58,8 @@ export function makeSurface(W: number, H: number, lw = W, lh = H): Surface {
 	const capture = async () => {
 		if (mo.takeRecords().length) dirty = true;   // records are delivered async; read them now
 		const vids = root.querySelectorAll<HTMLCanvasElement>('canvas[data-nm-video]');
-		if (!dirty && !vids.length && !first) return;
+		// a <canvas> (three.js, 2D, our videos) changes its pixels without any DOM mutation: never skip a frame that has one
+		if (!dirty && !first && !root.querySelector('canvas')) return;
 		dirty = false; first = false;
 		// everything the frame needs must be ready before Chrome paints it
 		let t = performance.now();

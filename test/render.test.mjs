@@ -50,6 +50,13 @@ assert.equal(spawnSync(process.execPath, [path.join(HERE, '../cli.mjs'), 'render
 const tvol = (a, b) => +/mean_volume: (-?[\d.]+)/.exec(ff('-ss', String(a), '-t', String(b - a), '-i', twav, '-af', 'volumedetect', '-f', 'null', '-'))[1];
 assert.ok(tvol(0.1, 0.4) > -30 && tvol(0.6, 1.9) < -60, 'trimAfter ends the clip; muted adds nothing');
 
+// a <canvas> drawn per frame (three.js, 2D) changes no DOM: every frame must still be captured, not repeated
+fs.writeFileSync(path.join(tmp, 'canvas.tsx'), `import React, {useLayoutEffect, useRef} from 'react';\nimport {useCurrentFrame} from 'sinemotion';\nexport const config = {width: 64, height: 64, fps: 30, durationInFrames: 30};\nexport default () => { const f = useCurrentFrame(), r = useRef<HTMLCanvasElement>(null); useLayoutEffect(() => { const g = r.current!.getContext('2d')!; g.fillStyle = f < 15 ? '#ff0000' : '#0000ff'; g.fillRect(0, 0, 64, 64); }, [f]); return <canvas ref={r} width={64} height={64} />; };\n`);
+const cmp4 = path.join(tmp, 'canvas.mp4');
+assert.equal(spawnSync(process.execPath, [path.join(HERE, '../cli.mjs'), 'render', path.join(tmp, 'canvas.tsx'), '-o', cmp4, '--jobs', '1'], {stdio: 'inherit', timeout: T}).status, 0);
+const cpx = (t) => { const b = spawnSync(FF, ['-v', 'error', '-ss', String(t), '-i', cmp4, '-frames:v', '1', '-vf', 'crop=8:8:28:28', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], {maxBuffer: 1e6}).stdout; return [b[0], b[1], b[2]]; };
+is(cpx(5 / 30), [255, 0, 0], 'canvas frame 5 red'); is(cpx(25 / 30), [0, 0, 255], 'canvas frame 25 blue (not a repeated frame)');
+
 const still = path.join(tmp, 'still.png');
 assert.equal(spawnSync(process.execPath, [path.join(HERE, '../cli.mjs'), 'still', path.join(HERE, 'fixture/video.tsx'), '--frame', '75', '-o', still, '--public', pub], {stdio: 'inherit', timeout: T}).status, 0);
 assert.ok(fs.statSync(still).size > 1000);
