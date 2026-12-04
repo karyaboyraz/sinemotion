@@ -1,6 +1,6 @@
-// npx novamotion render examples/hello/video.tsx -o hello.mp4
+// npx sinemotion render examples/hello/video.tsx -o hello.mp4
 import React from 'react';
-import {AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig, interpolate, spring, Easing} from 'novamotion';
+import {AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig, interpolate, spring, Easing} from 'sinemotion';
 
 export const config = {width: 1920, height: 1080, fps: 30, durationInFrames: 150};
 
@@ -16,7 +16,7 @@ export default function Hello() {
 	const sub = interpolate(f, [40, 70], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
 	return (
 		<AbsoluteFill style={{background: `radial-gradient(circle at 30% 20%, hsl(${hue} 80% 45%), hsl(${hue + 40} 70% 12%))`, alignItems: 'center', justifyContent: 'center'}}>
-			<Title text="novamotion" />
+			<Title text="sinemotion" />
 			<p style={{font: '400 44px system-ui, sans-serif', color: 'rgba(255,255,255,.85)', opacity: sub, transform: `translateY(${(1 - sub) * 20}px)`}}>React → MP4, on the GPU</p>
 			<Sequence from={90}>
 				<div style={{position: 'absolute', bottom: 80, left: 0, right: 0, textAlign: 'center', font: '500 32px ui-monospace, monospace', color: '#fff', opacity: interpolate(f, [90, 110], [0, 1], {extrapolateRight: 'clamp'})}}>frame {f}</div>

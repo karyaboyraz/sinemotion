@@ -1,4 +1,4 @@
-// Animation math, written from scratch for novamotion (no third-party code).
+// Animation math, written from scratch for sinemotion (no third-party code).
 
 type Extrapolate = 'extend' | 'clamp' | 'identity';
 export type InterpolateOptions = {easing?: (t: number) => number; extrapolateLeft?: Extrapolate; extrapolateRight?: Extrapolate};

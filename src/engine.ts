@@ -1,4 +1,4 @@
-// novamotion engine (runs in Chrome). Turns a DOM subtree into video frames:
+// sinemotion engine (runs in Chrome). Turns a DOM subtree into video frames:
 //   DOM (React) → HTML-in-Canvas (texElementSubImage2D, Chrome 157+) → WebGL texture → canvas → WebCodecs H.264 (hardware) → POST to the CLI.
 // Custom harnesses (your own WebGL/three.js renderer) can skip `surface` and only use `decoder` + `install`.
 import {Input, UrlSource, ALL_FORMATS, VideoSampleSink} from 'mediabunny';
@@ -36,7 +36,7 @@ export function makeSurface(W: number, H: number, lw = W, lh = H): Surface {
 
 	const gl = canvas.getContext('webgl2', {antialias: false, alpha: false, preserveDrawingBuffer: true})!;
 	if (!gl) throw new Error('WebGL2 is not available');
-	if (!(gl as any).texElementSubImage2D) throw new Error('This Chrome has no HTML-in-Canvas (texElementSubImage2D). novamotion needs Chrome 157 or newer.');
+	if (!(gl as any).texElementSubImage2D) throw new Error('This Chrome has no HTML-in-Canvas (texElementSubImage2D). sinemotion needs Chrome 157 or newer.');
 	const tex = gl.createTexture()!;
 	gl.bindTexture(gl.TEXTURE_2D, tex);
 	gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
@@ -125,13 +125,13 @@ export function decoder(base = '') {
 // ---------- encoder + CLI contract ----------
 export type Film = {fps: number; durationInFrames: number; width: number; height: number; canvas: HTMLCanvasElement; frame: (g: number) => Promise<void>; audio?: () => unknown[]; bitrate?: number};
 
-/** Exposes window.novamotion for the CLI: renderRange encodes [a, b) and streams Annex-B H.264 to /chunk/<job>. */
+/** Exposes window.sinemotion for the CLI: renderRange encodes [a, b) and streams Annex-B H.264 to /chunk/<job>. */
 export function install(f: Film) {
 	const GOP = 60;
 	const bitrate = f.bitrate ?? Math.round(f.width * f.height * f.fps * 0.26);   // ≈16 Mbit/s at 1080p30
 	const gl = (f.canvas.getContext('webgl2') ?? f.canvas.getContext('webgl')) as WebGLRenderingContext | null;
 	const post = async (job: string, q: Uint8Array[]) => { const b = q.splice(0); if (b.length) await fetch('/chunk/' + job, {method: 'POST', body: new Blob(b as BlobPart[])}); };
-	(window as any).novamotion = {
+	(window as any).sinemotion = {
 		fps: f.fps, durationInFrames: f.durationInFrames, width: f.width, height: f.height,
 		gpu: () => { const e = gl?.getExtension('WEBGL_debug_renderer_info'); return e && gl ? String(gl.getParameter(e.UNMASKED_RENDERER_WEBGL)) : '?'; },
 		audio: () => f.audio?.() ?? [],

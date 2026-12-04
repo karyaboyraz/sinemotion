@@ -1,9 +1,9 @@
-// Default harness: renders the user's composition (the module the CLI aliases to NOVAMOTION_ENTRY) with React into the engine surface.
+// Default harness: renders the user's composition (the module the CLI aliases to SINEMOTION_ENTRY) with React into the engine surface.
 import React from 'react';
 import {createRoot} from 'react-dom/client';
 import {flushSync} from 'react-dom';
 // @ts-ignore resolved by the CLI's esbuild plugin
-import * as Mod from 'NOVAMOTION_ENTRY';
+import * as Mod from 'SINEMOTION_ENTRY';
 import {FrameContext, audioSink, renderGate, type VideoConfig} from './index';
 import {makeSurface, install, lap} from './engine';
 

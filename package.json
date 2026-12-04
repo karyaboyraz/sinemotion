@@ -1,11 +1,11 @@
 {
-  "name": "novamotion",
+  "name": "sinemotion",
   "version": "0.1.0",
   "description": "Render React to MP4 fast: Chrome draws the DOM straight into a GPU texture, WebCodecs encodes on the hardware encoder.",
   "license": "AGPL-3.0-only",
   "type": "module",
   "bin": {
-    "novamotion": "cli.mjs"
+    "sinemotion": "cli.mjs"
   },
   "exports": {
     ".": {
@@ -63,10 +63,10 @@
   "types": "./dist/index.d.ts",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/karyaboyraz/novamotion.git"
+    "url": "git+https://github.com/karyaboyraz/sinemotion.git"
   },
-  "homepage": "https://github.com/karyaboyraz/novamotion#readme",
+  "homepage": "https://github.com/karyaboyraz/sinemotion#readme",
   "bugs": {
-    "url": "https://github.com/karyaboyraz/novamotion/issues"
+    "url": "https://github.com/karyaboyraz/sinemotion/issues"
   }
 }

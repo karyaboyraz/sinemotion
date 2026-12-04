@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// novamotion CLI: bundle a composition, render it in parallel Chrome tabs (GPU + hardware H.264), mix audio with ffmpeg.
+// sinemotion CLI: bundle a composition, render it in parallel Chrome tabs (GPU + hardware H.264), mix audio with ffmpeg.
 import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -9,11 +9,11 @@ import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const HELP = `novamotion: fast React → MP4 renderer (Chrome GPU + hardware encoding)
+const HELP = `sinemotion: fast React → MP4 renderer (Chrome GPU + hardware encoding)
 
-  novamotion render <video.tsx> [-o out.mp4] [options]
-  novamotion still  <video.tsx> --frame <n>[,<n>...] [-o frame.png] [options]   (several frames: frame-<n>.png, or {frame} in -o)
-  novamotion serve  [--port 7311] [--root <dir>] [--idle <sec>]   preview server: GET /still?entry=&comp=&frame=&props=<json|file>&scale= → PNG
+  sinemotion render <video.tsx> [-o out.mp4] [options]
+  sinemotion still  <video.tsx> --frame <n>[,<n>...] [-o frame.png] [options]   (several frames: frame-<n>.png, or {frame} in -o)
+  sinemotion serve  [--port 7311] [--root <dir>] [--idle <sec>]   preview server: GET /still?entry=&comp=&frame=&props=<json|file>&scale= → PNG
                     (Chrome stays open; every request re-bundles, so edits show up immediately)
 
 options
@@ -26,7 +26,7 @@ options
   --lufs <n>                  loudness-normalize the mix (e.g. -14)
   --encoder <hardware|software>  H.264 encoder (default hardware). On many-core CPUs software can be ~2x faster
   --audio-only                write only the mixed audio (-o x.wav / x.m4a); no GPU needed
-  --remotion                  map \`import ... from 'remotion'\` to novamotion's compatible API
+  --remotion                  map \`import ... from 'remotion'\` to sinemotion's compatible API
   --chrome <path>             Chrome 157+ executable (or env CHROME_PATH)
   --allow-software-gl         render without a GPU (SwiftShader; slow, for servers without one)
   --keep                      keep the work directory
@@ -51,11 +51,11 @@ if (!['hardware', 'software'].includes(ENCODER)) fail('--encoder must be hardwar
 let publicDir = entry ? path.resolve(opt('public', path.join(path.dirname(entry), 'public'))) : null;
 const propsArg = opt('props', '{}');
 let props = propsArg.trim().startsWith('{') ? JSON.parse(propsArg) : JSON.parse(fs.readFileSync(propsArg, 'utf8'));
-let work = fs.mkdtempSync(path.join(os.tmpdir(), 'novamotion-'));
+let work = fs.mkdtempSync(path.join(os.tmpdir(), 'sinemotion-'));
 let REMOTION = has('remotion'), SCALE = opt('scale', 1), COMP = opt('comp', '');
 // serve: requests queue on `chain`, which opens once Chrome is up (the port listens earlier)
 let idleT = null, ready; let chain = new Promise((r) => (ready = r));
-function fail(m) { console.error('novamotion: ' + m); process.exit(1); }
+function fail(m) { console.error('sinemotion: ' + m); process.exit(1); }
 
 // ---------- bundle ----------
 const t0 = Date.now();
@@ -67,9 +67,9 @@ const build = async () => { await esbuild.build({
 	jsx: 'automatic', minify: true, logLevel: 'error', logOverride: {'import-is-undefined': 'error'},   // e.g. a Remotion API --remotion does not have: fail, never render undefined
 	 define: {'process.env.NODE_ENV': '"production"'},
 	loader: {'.png': 'file', '.jpg': 'file', '.jpeg': 'file', '.webp': 'file', '.svg': 'file', '.ttf': 'file', '.otf': 'file', '.woff': 'file', '.woff2': 'file', '.mp4': 'file', '.webm': 'file', '.mp3': 'file', '.wav': 'file'},
-	plugins: [{name: 'novamotion', setup(b) {
-		b.onResolve({filter: /^NOVAMOTION_ENTRY$/}, () => ({path: entry}));
-		b.onResolve({filter: /^novamotion$/}, () => ({path: path.join(HERE, 'src/index.tsx')}));
+	plugins: [{name: 'sinemotion', setup(b) {
+		b.onResolve({filter: /^SINEMOTION_ENTRY$/}, () => ({path: entry}));
+		b.onResolve({filter: /^(sinemotion|novamotion)$/}, () => ({path: path.join(HERE, 'src/index.tsx')}));   // novamotion: the project's earlier name
 		if (REMOTION) b.onResolve({filter: /^(remotion|@remotion\/media)$/}, () => ({path: path.join(HERE, 'src/remotion.tsx')}));
 		b.onResolve({filter: /^react(-dom)?(\/.*)?$/}, (a) => { const p = resolveFrom(a.path); return p ? {path: p} : undefined; });
 	}}],
@@ -111,7 +111,7 @@ const base = `http://127.0.0.1:${server.address().port}`;
 
 // ---------- browser ----------
 // startup watchdog: Chrome sometimes hangs at launch / first page with no child processes (seen on Windows); exit so the caller can retry
-const watchdog = (ms, what) => { const t = setTimeout(() => { console.error(`novamotion: ${what} did not finish in ${ms / 1000} s (Chrome hung?), exiting`); process.exit(3); }, ms); return () => clearTimeout(t); };
+const watchdog = (ms, what) => { const t = setTimeout(() => { console.error(`sinemotion: ${what} did not finish in ${ms / 1000} s (Chrome hung?), exiting`); process.exit(3); }, ms); return () => clearTimeout(t); };
 let startup = watchdog(+(process.env.NM_STARTUP_TIMEOUT || 150) * 1000, 'Chrome start + first page');
 const {chromium} = await import('playwright-core');
 const chromePath = opt('chrome', process.env.CHROME_PATH) || [
@@ -134,15 +134,15 @@ const openPage = async () => {
 	const meta = await (async () => {
 		const p = await browser.newPage();
 		p.on('pageerror', (e) => errors.push(String(e.stack || e)));
-		p.on('console', (m) => { const t = m.text(); if (t.startsWith('NM:progress')) progress(t); else if (t.startsWith('NM:prof')) console.log('\n' + t); else if (m.type() === 'warning' && t.startsWith('novamotion:')) warn(t); else if (m.type() === 'error') errors.push(t + (m.location()?.url ? ` (${m.location().url})` : '')); });
+		p.on('console', (m) => { const t = m.text(); if (t.startsWith('NM:progress')) progress(t); else if (t.startsWith('NM:prof')) console.log('\n' + t); else if (m.type() === 'warning' && t.startsWith('sinemotion:')) warn(t); else if (m.type() === 'error') errors.push(t + (m.location()?.url ? ` (${m.location().url})` : '')); });
 		await p.goto(`${base}/?scale=${SCALE}${COMP ? '&comp=' + encodeURIComponent(COMP) : ''}${AUDIO_ONLY ? '&audio=1' : ''}${ENCODER === 'software' ? '&hw=prefer-software' : ''}${process.env.NM_QUERY ? '&' + process.env.NM_QUERY : ''}`);
-		// a composition that throws while loading never sets window.novamotion: stop at the first page error
-		for (const t = Date.now(); !errors.length && !(await p.evaluate(() => !!window.novamotion)); ) {
+		// a composition that throws while loading never sets window.sinemotion: stop at the first page error
+		for (const t = Date.now(); !errors.length && !(await p.evaluate(() => !!window.sinemotion)); ) {
 			if (Date.now() - t > 120000) throw new Error('the page did not load in 120 s');
 			await new Promise((r) => setTimeout(r, 50));
 		}
 		if (errors.length) throw new Error('page error:\n' + errors.slice(0, 4).join('\n'));
-		const info = await p.evaluate(() => ({fps: novamotion.fps, n: novamotion.durationInFrames, w: novamotion.width, h: novamotion.height, gpu: novamotion.gpu()}));
+		const info = await p.evaluate(() => ({fps: sinemotion.fps, n: sinemotion.durationInFrames, w: sinemotion.width, h: sinemotion.height, gpu: sinemotion.gpu()}));
 		await p.setViewportSize({width: info.w, height: info.h});
 		return {p, ...info};
 	})();
@@ -175,12 +175,12 @@ async function still(req, res) {
 		publicDir = under(q.get('public') || path.join(path.dirname(entry), 'public'));
 		const pa = q.get('props') || '{}'; props = JSON.parse(pa.trim().startsWith('{') ? pa : fs.readFileSync(under(pa), 'utf8'));   // JSON or a file under --root
 		REMOTION = q.get('remotion') === '1'; SCALE = q.get('scale') || 1; COMP = q.get('comp') || '';
-		fs.rmSync(work, {recursive: true, force: true}); work = fs.mkdtempSync(path.join(os.tmpdir(), 'novamotion-'));
+		fs.rmSync(work, {recursive: true, force: true}); work = fs.mkdtempSync(path.join(os.tmpdir(), 'sinemotion-'));
 		await build();
 		errors.length = 0;
 		const pg = await openPage();
 		try {
-			const url = await pg.p.evaluate((g) => novamotion.still(g), +(q.get('frame') || 0));
+			const url = await pg.p.evaluate((g) => sinemotion.still(g), +(q.get('frame') || 0));
 			if (errors.length) throw new Error('page error:\n' + errors.slice(0, 4).join('\n'));
 			return Buffer.from(url.split(',')[1], 'base64');
 		} finally { await pg.p.close().catch(() => {}); }
@@ -191,7 +191,7 @@ async function still(req, res) {
 }
 if (SERVE) {
 	startup(); ready(); armIdle();
-	console.log(`novamotion serve: ${base}/still (Chrome ${browser.version()}, idle exit ${opt('idle', 1800)} s)`);
+	console.log(`sinemotion serve: ${base}/still (Chrome ${browser.version()}, idle exit ${opt('idle', 1800)} s)`);
 	await new Promise(() => {});   // runs until the idle timer exits
 }
 
@@ -203,15 +203,15 @@ try {
 		// --frame 0,45,90: one tab, several frames; -o x.png → x-<frame>.png ({frame} in -o, e.g. dir/{frame}.png, is replaced instead)
 		const frames = String(opt('frame', 0)).split(','), o = path.resolve(opt('out', 'frame.png'));
 		for (const g of frames) {
-			const url = await first.p.evaluate((g) => novamotion.still(g), +g);
+			const url = await first.p.evaluate((g) => sinemotion.still(g), +g);
 			const out = o.includes('{frame}') ? o.replace('{frame}', g) : frames.length > 1 ? o.replace(/(\.\w+)?$/, `-${g}$1`) : o;
 			fs.writeFileSync(out, Buffer.from(url.split(',')[1], 'base64'));
-			console.log(`novamotion: ${out}`);
+			console.log(`sinemotion: ${out}`);
 		}
 	} else {
 		const [A, B] = (opt('frames') || `0-${first.n}`).split('-').map(Number);
 		const out = path.resolve(opt('out', path.basename(entry).replace(/\.\w+$/, '') + '.mp4'));
-		console.log(`novamotion: ${w}x${h} @${fps}fps, frames ${A}-${B}, ${JOBS} jobs, ${first.gpu}  (bundle ${((Date.now() - t0) / 1000).toFixed(1)} s)`);
+		console.log(`sinemotion: ${w}x${h} @${fps}fps, frames ${A}-${B}, ${JOBS} jobs, ${first.gpu}  (bundle ${((Date.now() - t0) / 1000).toFixed(1)} s)`);
 		// ranges start on keyframes (GOP 60) so parts join with -c copy
 		const step = Math.ceil(Math.ceil((B - A) / JOBS) / 60) * 60;
 		const ranges = [];
@@ -222,13 +222,13 @@ try {
 			const job = String(i), file = `part${i}.mp4`;
 			const sink = AUDIO_ONLY ? null : spawn(FFMPEG, ['-v', 'error', '-y', '-f', 'h264', '-r', String(fps), '-i', '-', '-c:v', 'copy', path.join(work, file)], {stdio: ['pipe', 'inherit', 'inherit']});
 			if (sink) sinks.set(job, sink);
-			const r = await pages[i].p.evaluate(([a, b, job]) => novamotion.renderRange(a, b, job), [a, b, job]);
+			const r = await pages[i].p.evaluate(([a, b, job]) => sinemotion.renderRange(a, b, job), [a, b, job]);
 			if (sink) {
 				sink.stdin.end();
 				if ((await new Promise((r) => sink.on('close', r))) !== 0) throw new Error('ffmpeg failed on part ' + i);
 			}
 			if (!r.hw && i === 0) console.log('\n  note: no hardware encoder, using software');
-			return {file, color: r.color, audio: await pages[i].p.evaluate(() => novamotion.audio())};
+			return {file, color: r.color, audio: await pages[i].p.evaluate(() => sinemotion.audio())};
 		}));
 		if (errors.length) throw new Error('page error:\n' + [...new Set(errors)].slice(0, 4).join('\n'));
 		const sec = (Date.now() - tR) / 1000;
@@ -243,10 +243,10 @@ try {
 		const video = AUDIO_ONLY ? null : {in: ['-f', 'concat', '-safe', '0', '-i', path.join(work, 'parts.txt')], tags: colorTags(parts[0].color)};
 		mix(recs, fps, A, B, video, out, dbg);
 		dbg('mix + mux');
-		console.log(`novamotion: ${out} (${((Date.now() - t0) / 1000).toFixed(1)} s total)`);
+		console.log(`sinemotion: ${out} (${((Date.now() - t0) / 1000).toFixed(1)} s total)`);
 	}
 } catch (e) {
-	console.error('\nnovamotion: ' + String(e?.message || e).slice(0, 2000));
+	console.error('\nsinemotion: ' + String(e?.message || e).slice(0, 2000));
 	process.exitCode = 1;
 }
 await Promise.race([browser.close(), new Promise((r) => setTimeout(r, 5000))]);

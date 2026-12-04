@@ -1,6 +1,6 @@
 // Render test: red → video (solid blue clip) → green with audio. test/render.test.mjs checks colors, frame count and audio timing.
 import React from 'react';
-import {AbsoluteFill, Sequence, Video, Audio, staticFile, useCurrentFrame} from 'novamotion';
+import {AbsoluteFill, Sequence, Video, Audio, staticFile, useCurrentFrame} from 'sinemotion';
 
 export const config = {width: 640, height: 360, fps: 30, durationInFrames: 90};
 

@@ -44,7 +44,7 @@ const avol = (a, b) => +/mean_volume: (-?[\d.]+)/.exec(ff('-ss', String(a), '-t'
 assert.ok(avol(0, 1.8) < -60 && avol(2.1, 2.45) > -30 && avol(2.55, 2.95) < -60, 'audio-only mix matches the video mix');
 
 // <Audio trimAfter> stops at that source frame; muted clips are not mixed
-fs.writeFileSync(path.join(tmp, 'trim.tsx'), `import React from 'react';\nimport {Audio, staticFile} from 'novamotion';\nexport const config = {width: 64, height: 64, fps: 30, durationInFrames: 60};\nexport default () => <><Audio src={staticFile('tone.wav')} trimAfter={15} /><Audio src={staticFile('tone.wav')} muted /></>;\n`);
+fs.writeFileSync(path.join(tmp, 'trim.tsx'), `import React from 'react';\nimport {Audio, staticFile} from 'sinemotion';\nexport const config = {width: 64, height: 64, fps: 30, durationInFrames: 60};\nexport default () => <><Audio src={staticFile('tone.wav')} trimAfter={15} /><Audio src={staticFile('tone.wav')} muted /></>;\n`);
 const twav = path.join(tmp, 'trim.wav');
 assert.equal(spawnSync(process.execPath, [path.join(HERE, '../cli.mjs'), 'render', path.join(tmp, 'trim.tsx'), '--audio-only', '-o', twav, '--public', pub], {stdio: 'inherit', timeout: T}).status, 0);
 const tvol = (a, b) => +/mean_volume: (-?[\d.]+)/.exec(ff('-ss', String(a), '-t', String(b - a), '-i', twav, '-af', 'volumedetect', '-f', 'null', '-'))[1];
@@ -68,7 +68,7 @@ const shot = async () => { const r = await fetch(`${U}/still?entry=live.tsx&fram
 comp('#0000ff'); is(await shot(), [0, 0, 255], 'serve: first frame');
 comp('#ffff00'); is(await shot(), [255, 255, 0], 'serve: edit is picked up');
 // compositions + comp: pick by id, defaultProps merged under props, calculateMetadata({props}) sizes it; getLength uses the browser's SVG
-fs.writeFileSync(path.join(tmp, 'multi.tsx'), `import React from 'react';\nimport {getLength} from 'novamotion';\nconst C = ({c}: any) => <div style={{position: 'absolute', inset: 0, background: getLength('M0 0 L30 40') === 50 ? c : '#ff0000'}} />;\nexport const compositions = {a: {component: () => null, width: 10, height: 10}, b: {component: C, width: 64, height: 64, fps: 30, defaultProps: {c: '#00ff00', w: 320}, calculateMetadata: ({props}: any) => ({width: props.w, height: 180, durationInFrames: 10})}};\n`);
+fs.writeFileSync(path.join(tmp, 'multi.tsx'), `import React from 'react';\nimport {getLength} from 'sinemotion';\nconst C = ({c}: any) => <div style={{position: 'absolute', inset: 0, background: getLength('M0 0 L30 40') === 50 ? c : '#ff0000'}} />;\nexport const compositions = {a: {component: () => null, width: 10, height: 10}, b: {component: C, width: 64, height: 64, fps: 30, defaultProps: {c: '#00ff00', w: 320}, calculateMetadata: ({props}: any) => ({width: props.w, height: 180, durationInFrames: 10})}};\n`);
 { const r = await fetch(`${U}/still?entry=multi.tsx&comp=b&frame=3`); assert.equal(r.status, 200, await r.clone().text()); const f = path.join(tmp, 'multi.png'); fs.writeFileSync(f, Buffer.from(await r.arrayBuffer()));
   is([...spawnSync(FF, ['-v', 'error', '-i', f, '-vf', 'crop=4:4:100:80', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], {maxBuffer: 1e6}).stdout.subarray(0, 3)], [0, 255, 0], 'serve: compositions[comp] + defaultProps + getLength');
   assert.match(spawnSync(FF, ['-i', f], {encoding: 'utf8'}).stderr, /320x180/, 'calculateMetadata sets the size'); }

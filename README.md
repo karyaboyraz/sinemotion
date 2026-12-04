@@ -1,17 +1,17 @@
-# novamotion
+# sinemotion
 
 Render React compositions to MP4, fast. Chrome paints your DOM straight into a GPU texture
 ([HTML-in-Canvas](https://github.com/WICG/html-in-canvas)), WebCodecs encodes it inside the browser
 (hardware or software H.264), and several tabs render in parallel. No screenshots, no PNG pipes,
 no per-frame round trips between Node and the browser.
 
-> **Experimental.** novamotion depends on HTML-in-Canvas, a Chrome API that is still being
+> **Experimental.** sinemotion depends on HTML-in-Canvas, a Chrome API that is still being
 > standardized and has had breaking renames (Chrome 150, 155). It works without flags in the Chrome
 > versions listed under [Status](#status); a future Chrome may change or remove it. Pin your Chrome
 > version for production use.
 
 ```bash
-npx novamotion render examples/hello/video.tsx -o hello.mp4
+npx sinemotion render examples/hello/video.tsx -o hello.mp4
 ```
 
 ## How fast
@@ -39,7 +39,7 @@ VMAF at equal bitrate) is in progress; until then these are the only numbers we 
 A video is a `.tsx` file whose default export is a React component and which exports a `config`:
 
 ```tsx
-import {AbsoluteFill, Sequence, Img, Audio, Video, staticFile, useCurrentFrame, interpolate, spring} from 'novamotion';
+import {AbsoluteFill, Sequence, Img, Audio, Video, staticFile, useCurrentFrame, interpolate, spring} from 'sinemotion';
 
 export const config = {width: 1920, height: 1080, fps: 30, durationInFrames: 300};
 // or computed from props: export const config = (props) => ({..., durationInFrames: props.frames});
@@ -59,8 +59,8 @@ export default function MyVideo({title}: {title: string}) {
 ```
 
 ```bash
-npx novamotion render my-video.tsx --props '{"title":"Hello"}' -o out.mp4
-npx novamotion still  my-video.tsx --frame 45 -o frame.png
+npx sinemotion render my-video.tsx --props '{"title":"Hello"}' -o out.mp4
+npx sinemotion still  my-video.tsx --frame 45 -o frame.png
 ```
 
 Every frame is plain HTML and CSS rendered by Chrome: flexbox, web fonts, filters, shadows, SVG,
@@ -84,9 +84,9 @@ all clips are mixed sample-accurately with their per-frame volume (`--lufs -14` 
 ### CLI options
 
 ```
-novamotion render <video.tsx> [-o out.mp4]
-novamotion still  <video.tsx> --frame <n>[,<n>...] [-o frame.png]
-novamotion serve  [--port 7311] [--root <dir>] [--idle <sec>]    warm preview server: GET /still?entry=&frame=&comp=&props=
+sinemotion render <video.tsx> [-o out.mp4]
+sinemotion still  <video.tsx> --frame <n>[,<n>...] [-o frame.png]
+sinemotion serve  [--port 7311] [--root <dir>] [--idle <sec>]    warm preview server: GET /still?entry=&frame=&comp=&props=
 
 --comp <id>           pick one of the entry's `compositions` instead of its default export
 --props <file|json>   props for the composition
@@ -97,7 +97,7 @@ novamotion serve  [--port 7311] [--root <dir>] [--idle <sec>]    warm preview se
 --encoder <hardware|software>  H.264 encoder (default hardware); on a 9800X3D software was ~2x faster than an RTX 3090
 --lufs <n>            loudness-normalize the mix
 --audio-only          write only the mixed audio (-o x.wav / x.m4a); no GPU needed
---remotion            compile `import … from 'remotion'` against novamotion's compatible API
+--remotion            compile `import … from 'remotion'` against sinemotion's compatible API
 --chrome <path>       Chrome executable (or CHROME_PATH)
 --keep                keep the work directory
 ```
@@ -107,7 +107,7 @@ novamotion serve  [--port 7311] [--root <dir>] [--idle <sec>]    warm preview se
 ### Coming from Remotion?
 
 `--remotion` maps `import … from 'remotion'` (and `@remotion/media`) to a **partial, API-compatible
-subset**. It is not a drop-in replacement. novamotion is an independent implementation: it contains no
+subset**. It is not a drop-in replacement. sinemotion is an independent implementation: it contains no
 Remotion code and is not affiliated with or endorsed by Remotion.
 
 | | |
@@ -133,7 +133,7 @@ Audio sources: `staticFile()` files, files you `import`, and `http(s)` URLs are 
    bitstream to the CLI, which wraps each range into MP4 and joins the ranges with `-c copy`.
 4. `<Audio>`/`<Video>` record their volume for every frame they are on screen; the CLI mixes them.
 
-For your own WebGL or three.js pipeline, `novamotion/engine` exposes the pieces (`makeSurface`,
+For your own WebGL or three.js pipeline, `sinemotion/engine` exposes the pieces (`makeSurface`,
 `decoder`, `install`).
 
 ## Status
@@ -150,16 +150,16 @@ Early (0.1), used in one production pipeline so far.
 
 ## License
 
-Copyright (C) 2026 karyaboyraz. novamotion is free software under the
+Copyright (C) 2026 karyaboyraz. sinemotion is free software under the
 [GNU Affero General Public License v3.0 only](LICENSE) (AGPL-3.0-only).
 
-- **Videos you render are yours.** The license covers novamotion's code, not your compositions'
-  output. Rendering a video with novamotion puts no license on the video.
+- **Videos you render are yours.** The license covers sinemotion's code, not your compositions'
+  output. Rendering a video with sinemotion puts no license on the video.
 - **Free for everyone who stays open.** Use it, change it, ship it: if you distribute a modified
-  novamotion, or let people use it over a network (a render service, an API), you must publish your
+  sinemotion, or let people use it over a network (a render service, an API), you must publish your
   source under the same license.
-- **Commercial license.** If you want to embed novamotion in a closed-source product or run it as a
-  closed service, a commercial license is available: **novamotion@karyaboyraz.stream**.
+- **Commercial license.** If you want to embed sinemotion in a closed-source product or run it as a
+  closed service, a commercial license is available: **sinemotion@karyaboyraz.stream**.
 
 Contributions are accepted under the [CLA](CLA.md) so both licenses stay possible; see
 [CONTRIBUTING](CONTRIBUTING.md).

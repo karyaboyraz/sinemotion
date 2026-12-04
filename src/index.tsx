@@ -1,4 +1,4 @@
-// novamotion: public API used inside compositions. Everything here is pure React + math; the engine (page.tsx) drives the clock.
+// sinemotion: public API used inside compositions. Everything here is pure React + math; the engine (page.tsx) drives the clock.
 import React, {createContext, useContext} from 'react';
 export {interpolate, interpolateColors, spring, Easing, random} from './math';
 export {getLength, getPointAtLength} from './paths';
@@ -82,8 +82,8 @@ const track = (c: FrameState, src: string, startFrom: number, loop: boolean, vol
 	a.vol[c.base + c.f] = typeof volume === 'function' ? volume(c.f) : volume;
 };
 
-/** Things novamotion does not do yet print once in the CLI instead of silently rendering something else. */
-const unsupported = (what: string) => console.warn(`novamotion: ${what} is not supported yet and is ignored`);
+/** Things sinemotion does not do yet print once in the CLI instead of silently rendering something else. */
+const unsupported = (what: string) => console.warn(`sinemotion: ${what} is not supported yet and is ignored`);
 // trimBefore/startFrom and trimAfter/endAt are frames of the source file (at 1x)
 const span = (p: {startFrom?: number; trimBefore?: number; endAt?: number; trimAfter?: number; loop?: boolean}) => {
 	const from = p.trimBefore ?? p.startFrom ?? 0, end = p.trimAfter ?? p.endAt;
