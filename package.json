@@ -1,0 +1,72 @@
+{
+  "name": "novamotion",
+  "version": "0.1.0",
+  "description": "Render React to MP4 fast: Chrome draws the DOM straight into a GPU texture, WebCodecs encodes on the hardware encoder.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "novamotion": "cli.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./src/index.tsx"
+    },
+    "./engine": {
+      "types": "./dist/engine.d.ts",
+      "default": "./src/engine.ts"
+    },
+    "./remotion": {
+      "types": "./dist/remotion.d.ts",
+      "default": "./src/remotion.tsx"
+    }
+  },
+  "files": [
+    "cli.mjs",
+    "src",
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "video",
+    "react",
+    "render",
+    "webcodecs",
+    "motion-graphics",
+    "html-in-canvas"
+  ],
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "prepack": "tsc -p .",
+    "test": "node test/math.test.mjs && node test/render.test.mjs",
+    "test:unit": "node test/math.test.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.1",
+    "mediabunny": "^1.56.1",
+    "playwright-core": "^1.59.1"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "typescript": "^5.9.3"
+  },
+  "types": "./dist/index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/karyaboyraz/novamotion.git"
+  },
+  "homepage": "https://github.com/karyaboyraz/novamotion#readme",
+  "bugs": {
+    "url": "https://github.com/karyaboyraz/novamotion/issues"
+  }
+}

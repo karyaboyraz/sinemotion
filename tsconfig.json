@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "es2022", "module": "esnext", "moduleResolution": "bundler", "jsx": "react-jsx",
+    "strict": false, "skipLibCheck": true, "lib": ["es2022", "dom", "dom.iterable"],
+    "declaration": true, "emitDeclarationOnly": true, "outDir": "dist"
+  },
+  "include": ["src/index.tsx", "src/engine.ts", "src/remotion.tsx"]
+}

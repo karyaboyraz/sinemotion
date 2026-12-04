@@ -1,0 +1,6 @@
+node_modules/
+*.mp4
+*.png
+!examples/**/public/*.png
+.DS_Store
+dist/
