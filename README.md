@@ -1,5 +1,7 @@
 # sinemotion
 
+![The demo video: rendered with sinemotion from examples/showcase/video.tsx](docs/demo.webp)
+
 Render React compositions to MP4, fast. Chrome paints your DOM straight into a GPU texture
 ([HTML-in-Canvas](https://github.com/WICG/html-in-canvas)), WebCodecs encodes it inside the browser
 (hardware or software H.264), and several tabs render in parallel. No screenshots, no PNG pipes,
@@ -16,21 +18,22 @@ npx sinemotion render examples/hello/video.tsx -o hello.mp4
 
 ## How fast
 
-A 9 min 15 s documentary (16,648 frames, 1080p30, photos, video clips, film grain, title cards,
-music and voice-over), RTX 3090, Chrome 158:
+60 s of 1080p30 motion graphics (text animation, CSS filters, images, a video clip, audio), same
+machine for both (RTX 3090 + Ryzen 9800X3D, Windows 11), median of the runs, everything included
+(bundling, browser start, audio):
 
-| | time |
-|---|---|
-| frames rendered | **56 s** (297 fps, 4 tabs) |
-| including audio mix and loudness normalization | 78 s |
+| | time | video bitrate | quality (VMAF) |
+|---|---:|---:|---:|
+| **sinemotion** 0.1 (default `--qp 23`) | **9.8 s** | 9.6 Mbit/s | **97.2** |
+| Remotion 4.0.533, fastest setting found (`--concurrency=16 --gl=angle`) | 34.9 s | 10.1 Mbit/s | 95.0 |
 
-A reproducible comparison with other renderers (same machine, same composition, time, file size and
-VMAF at equal bitrate) is in progress; until then these are the only numbers we publish.
+The composition, the scripts and the raw numbers are in [`bench/`](bench/RESULTS.md); run them on
+your machine. One machine and one OS so far; numbers on other hardware will differ.
 
 ## Requirements
 
 - **Chrome 157 or newer** (HTML-in-Canvas). Found automatically, or `--chrome <path>` / `CHROME_PATH`.
-- A GPU Chrome can use for rendering (SwiftShader/llvmpipe are refused). `--audio-only` needs no GPU.
+- A GPU Chrome can use for rendering. Without one, `--allow-software-gl` renders on the CPU (slow). `--audio-only` needs no GPU.
 - **ffmpeg** on `PATH` (or `FFMPEG_PATH`).
 - Node 22.6+.
 

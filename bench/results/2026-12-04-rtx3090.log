@@ -1,0 +1,93 @@
+=== bench {"date":"2026-12-04T13:16:00.665Z","os":"Windows_NT 10.0.26200 x64","cpu":"AMD Ryzen 7 9800X3D 8-Core Processor           ","threads":16,"ramGB":31,"gpu":"NVIDIA GeForce RTX 3090, 621.40","node":"v24.12.0","ffmpeg":"ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers\r","remotion":"4.0.533","sinemotion":"0.1.0 (n/a)"}
+> nm-hw run 1: cli.mjs render D:\novamotion-dev\bench\src\Bench.tsx --remotion --public D:\novamotion-dev\bench\public --encoder hardware -o D:\novamotion-dev\bench\out\nm-hw-1.mp4
+  13 s, 138.7 fps, 1800 frames, 30.9 MB, video 3.86 Mbit/s, h264 High yuvj420p pc/bt709, audio aac -15.7 LUFS | before GPU 0% CPU 0%, after GPU 0% CPU 1%
+> nm-sw run 1: cli.mjs render D:\novamotion-dev\bench\src\Bench.tsx --remotion --public D:\novamotion-dev\bench\public --encoder software -o D:\novamotion-dev\bench\out\nm-sw-1.mp4
+  9.8 s, 184.5 fps, 1800 frames, 60.6 MB, video 7.81 Mbit/s, h264 High yuv420p tv/bt709, audio aac -15.7 LUFS | before GPU 1% CPU 1%, after GPU 1% CPU 4%
+> rm-c8 run 1: remotion-cli.js render src/index.tsx Bench D:\novamotion-dev\bench\out\rm-c8-1.mp4 --concurrency=8 --public-dir=D:\novamotion-dev\bench\public --overwrite --log=info
+  49.5 s, 36.3 fps, 1800 frames, 67.9 MB, video 8.73 Mbit/s, h264 High yuvj420p pc/bt470bg, audio aac -17.3 LUFS | before GPU 0% CPU 1%, after GPU 0% CPU 5%
+> rm-c8-angle run 1: remotion-cli.js render src/index.tsx Bench D:\novamotion-dev\bench\out\rm-c8-angle-1.mp4 --concurrency=8 --public-dir=D:\novamotion-dev\bench\public --gl=angle --overwrite --log=info
+  39.6 s, 45.4 fps, 1800 frames, 78.1 MB, video 10.08 Mbit/s, h264 High yuvj420p pc/bt470bg, audio aac -17.3 LUFS | before GPU 0% CPU 2%, after GPU 2% CPU 1%
+> rm-c16-angle run 1: remotion-cli.js render src/index.tsx Bench D:\novamotion-dev\bench\out\rm-c16-angle-1.mp4 --concurrency=16 --public-dir=D:\novamotion-dev\bench\public --gl=angle --overwrite --log=info
+  37.6 s, 47.9 fps, 1800 frames, 78.1 MB, video 10.08 Mbit/s, h264 High yuvj420p pc/bt470bg, audio aac -17.3 LUFS | before GPU 0% CPU 4%, after GPU 0% CPU 4%
+> rm-c8-angle-br run 1: remotion-cli.js render src/index.tsx Bench D:\novamotion-dev\bench\out\rm-c8-angle-br-1.mp4 --concurrency=8 --public-dir=D:\novamotion-dev\bench\public --gl=angle --video-bitrate=3862k --overwrite --log=info
+  42.6 s, 42.3 fps, 1800 frames, 28.9 MB, video 3.53 Mbit/s, h264 High yuvj420p pc/bt470bg, audio aac -17.3 LUFS | before GPU 1% CPU 7%, after GPU 0% CPU 6%
+> rm-c8-angle-br7810 run 1: remotion-cli.js render src/index.tsx Bench D:\novamotion-dev\bench\out\rm-c8-angle-br7810-1.mp4 --concurrency=8 --public-dir=D:\novamotion-dev\bench\public --gl=angle --video-bitrate=7810k --overwrite --log=info
+  39.3 s, 45.8 fps, 1800 frames, 56.6 MB, video 7.22 Mbit/s, h264 High yuvj420p pc/bt470bg, audio aac -17.3 LUFS | before GPU 0% CPU 9%, after GPU 0% CPU 22%
+> nm-hw run 2: cli.mjs render D:\novamotion-dev\bench\src\Bench.tsx --remotion --public D:\novamotion-dev\bench\public --encoder hardware -o D:\novamotion-dev\bench\out\nm-hw-2.mp4
+  12.2 s, 147.6 fps, 1800 frames, 30.8 MB, video 3.84 Mbit/s, h264 High yuvj420p pc/bt709, audio aac -15.7 LUFS | before GPU 0% CPU 6%, after GPU 6% CPU 11%
+> nm-sw run 2: cli.mjs render D:\novamotion-dev\bench\src\Bench.tsx --remotion --public D:\novamotion-dev\bench\public --encoder software -o D:\novamotion-dev\bench\out\nm-sw-2.mp4
+  9.2 s, 195.3 fps, 1800 frames, 60.6 MB, video 7.81 Mbit/s, h264 High yuv420p tv/bt709, audio aac -15.7 LUFS | before GPU 0% CPU 4%, after GPU 0% CPU 3%
+> rm-c8 run 2: remotion-cli.js render src/index.tsx Bench D:\novamotion-dev\bench\out\rm-c8-2.mp4 --concurrency=8 --public-dir=D:\novamotion-dev\bench\public --overwrite --log=info
+  47.3 s, 38.1 fps, 1800 frames, 67.9 MB, video 8.72 Mbit/s, h264 High yuvj420p pc/bt470bg, audio aac -17.3 LUFS | before GPU 0% CPU 4%, after GPU 0% CPU 11%
+> rm-c8-angle run 2: remotion-cli.js render src/index.tsx Bench D:\novamotion-dev\bench\out\rm-c8-angle-2.mp4 --concurrency=8 --public-dir=D:\novamotion-dev\bench\public --gl=angle --overwrite --log=info
+  37.5 s, 47.9 fps, 1800 frames, 78.1 MB, video 10.08 Mbit/s, h264 High yuvj420p pc/bt470bg, audio aac -17.3 LUFS | before GPU 0% CPU 9%, after GPU 0% CPU 1%
+> rm-c16-angle run 2: remotion-cli.js render src/index.tsx Bench D:\novamotion-dev\bench\out\rm-c16-angle-2.mp4 --concurrency=16 --public-dir=D:\novamotion-dev\bench\public --gl=angle --overwrite --log=info
+  34.9 s, 51.5 fps, 1800 frames, 78.1 MB, video 10.08 Mbit/s, h264 High yuvj420p pc/bt470bg, audio aac -17.3 LUFS | before GPU 1% CPU 0%, after GPU 0% CPU 10%
+> rm-c8-angle-br run 2: remotion-cli.js render src/index.tsx Bench D:\novamotion-dev\bench\out\rm-c8-angle-br-2.mp4 --concurrency=8 --public-dir=D:\novamotion-dev\bench\public --gl=angle --video-bitrate=3862k --overwrite --log=info
+  44.7 s, 40.3 fps, 1800 frames, 28.9 MB, video 3.53 Mbit/s, h264 High yuvj420p pc/bt470bg, audio aac -17.3 LUFS | before GPU 0% CPU 2%, after GPU 0% CPU 5%
+> rm-c8-angle-br7810 run 2: remotion-cli.js render src/index.tsx Bench D:\novamotion-dev\bench\out\rm-c8-angle-br7810-2.mp4 --concurrency=8 --public-dir=D:\novamotion-dev\bench\public --gl=angle --video-bitrate=7810k --overwrite --log=info
+  35.6 s, 50.6 fps, 1800 frames, 56.6 MB, video 7.22 Mbit/s, h264 High yuvj420p pc/bt470bg, audio aac -17.3 LUFS | before GPU 0% CPU 0%, after GPU 0% CPU 1%
+> nm-hw run 3: cli.mjs render D:\novamotion-dev\bench\src\Bench.tsx --remotion --public D:\novamotion-dev\bench\public --encoder hardware -o D:\novamotion-dev\bench\out\nm-hw-3.mp4
+  11 s, 163.2 fps, 1800 frames, 30.9 MB, video 3.86 Mbit/s, h264 High yuvj420p pc/bt709, audio aac -15.7 LUFS | before GPU 0% CPU 0%, after GPU 2% CPU 5%
+> nm-sw run 3: cli.mjs render D:\novamotion-dev\bench\src\Bench.tsx --remotion --public D:\novamotion-dev\bench\public --encoder software -o D:\novamotion-dev\bench\out\nm-sw-3.mp4
+  8.4 s, 213.4 fps, 1800 frames, 60.6 MB, video 7.81 Mbit/s, h264 High yuv420p tv/bt709, audio aac -15.7 LUFS | before GPU 0% CPU 3%, after GPU 0% CPU 7%
+> rm-c8 run 3: remotion-cli.js render src/index.tsx Bench D:\novamotion-dev\bench\out\rm-c8-3.mp4 --concurrency=8 --public-dir=D:\novamotion-dev\bench\public --overwrite --log=info
+  44.4 s, 40.5 fps, 1800 frames, 67.9 MB, video 8.73 Mbit/s, h264 High yuvj420p pc/bt470bg, audio aac -17.3 LUFS | before GPU 0% CPU 1%, after GPU 1% CPU 3%
+> rm-c8-angle run 3: remotion-cli.js render src/index.tsx Bench D:\novamotion-dev\bench\out\rm-c8-angle-3.mp4 --concurrency=8 --public-dir=D:\novamotion-dev\bench\public --gl=angle --overwrite --log=info
+  37.5 s, 48.1 fps, 1800 frames, 78.1 MB, video 10.08 Mbit/s, h264 High yuvj420p pc/bt470bg, audio aac -17.3 LUFS | before GPU 0% CPU 0%, after GPU 0% CPU 9%
+> rm-c16-angle run 3: remotion-cli.js render src/index.tsx Bench D:\novamotion-dev\bench\out\rm-c16-angle-3.mp4 --concurrency=16 --public-dir=D:\novamotion-dev\bench\public --gl=angle --overwrite --log=info
+  34 s, 53 fps, 1800 frames, 78.1 MB, video 10.08 Mbit/s, h264 High yuvj420p pc/bt470bg, audio aac -17.3 LUFS | before GPU 0% CPU 9%, after GPU 0% CPU 1%
+> rm-c8-angle-br run 3: remotion-cli.js render src/index.tsx Bench D:\novamotion-dev\bench\out\rm-c8-angle-br-3.mp4 --concurrency=8 --public-dir=D:\novamotion-dev\bench\public --gl=angle --video-bitrate=3862k --overwrite --log=info
+  36.3 s, 49.6 fps, 1800 frames, 28.9 MB, video 3.53 Mbit/s, h264 High yuvj420p pc/bt470bg, audio aac -17.3 LUFS | before GPU 0% CPU 1%, after GPU 0% CPU 3%
+> rm-c8-angle-br7810 run 3: remotion-cli.js render src/index.tsx Bench D:\novamotion-dev\bench\out\rm-c8-angle-br7810-3.mp4 --concurrency=8 --public-dir=D:\novamotion-dev\bench\public --gl=angle --video-bitrate=7810k --overwrite --log=info
+  36 s, 49.9 fps, 1800 frames, 56.6 MB, video 7.22 Mbit/s, h264 High yuvj420p pc/bt470bg, audio aac -17.3 LUFS | before GPU 1% CPU 0%, after GPU 0% CPU 1%
+= nm-hw: median 12.2 s (min 11, max 13, n=3, 0 dropped for load), 148 fps, video 3.86 Mbit/s
+= nm-sw: median 9.2 s (min 8.4, max 9.8, n=3, 0 dropped for load), 196 fps, video 7.81 Mbit/s
+= rm-c8: median 47.3 s (min 44.4, max 49.5, n=3, 0 dropped for load), 38 fps, video 8.73 Mbit/s
+= rm-c8-angle: median 37.5 s (min 37.5, max 39.6, n=3, 0 dropped for load), 48 fps, video 10.08 Mbit/s
+= rm-c16-angle: median 34.9 s (min 34, max 37.6, n=3, 0 dropped for load), 52 fps, video 10.08 Mbit/s
+= rm-c8-angle-br: median 42.6 s (min 36.3, max 44.7, n=3, 0 dropped for load), 42 fps, video 3.53 Mbit/s
+= rm-c8-angle-br7810: median 36.0 s (min 35.6, max 39.3, n=3, 0 dropped for load), 50 fps, video 7.22 Mbit/s
+> lossless references: sinemotion still (PNG), Remotion --sequence --image-format=png
+  ref-nm 104 s
+  ref-rm 79 s
+  ref-nm (lossless) vs ref-rm: VMAF 75.90 (min 0.0), PSNR-Y 39.21 dB, SSIM 0.9630
+  nm-hw vs ref-nm: VMAF 93.24 (min 56.2), PSNR-Y 46.95 dB, SSIM 0.9964
+  nm-hw vs ref-rm: VMAF 73.36 (min 0.0), PSNR-Y 36.69 dB, SSIM 0.9606
+  nm-sw vs ref-nm: VMAF 92.71 (min 53.2), PSNR-Y 48.04 dB, SSIM 0.9956
+  nm-sw vs ref-rm: VMAF 73.30 (min 0.0), PSNR-Y 37.23 dB, SSIM 0.9604
+  rm-c8 vs ref-rm: VMAF 84.32 (min 0.0), PSNR-Y 37.59 dB, SSIM 0.9831
+  rm-c8 vs ref-nm: VMAF 66.97 (min 0.0), PSNR-Y 32.51 dB, SSIM 0.9561
+  rm-c8-angle vs ref-rm: VMAF 89.43 (min 0.0), PSNR-Y 40.30 dB, SSIM 0.9927
+  rm-c8-angle vs ref-nm: VMAF 68.00 (min 0.0), PSNR-Y 32.81 dB, SSIM 0.9573
+  rm-c8-angle-br vs ref-rm: VMAF 85.43 (min 0.0), PSNR-Y 38.94 dB, SSIM 0.9910
+  rm-c8-angle-br vs ref-nm: VMAF 65.42 (min 0.0), PSNR-Y 32.25 dB, SSIM 0.9563
+  rm-c8-angle-br7810 vs ref-rm: VMAF 87.79 (min 0.0), PSNR-Y 39.61 dB, SSIM 0.9922
+  rm-c8-angle-br7810 vs ref-nm: VMAF 66.84 (min 0.0), PSNR-Y 32.45 dB, SSIM 0.9569
+done: D:\novamotion-dev\bench\out\results.json
+
+=== bench {"date":"2026-12-04T13:35:31.042Z","os":"Windows_NT 10.0.26200 x64","cpu":"AMD Ryzen 7 9800X3D 8-Core Processor           ","threads":16,"ramGB":31,"gpu":"NVIDIA GeForce RTX 3090, 621.40","node":"v24.12.0","ffmpeg":"ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers\r","remotion":"4.0.533","sinemotion":"0.1.0 (n/a)"}
+= nm-hw: median 12.2 s (min 11, max 13, n=3, 0 dropped for load), 148 fps, video 3.86 Mbit/s
+= nm-sw: median 9.2 s (min 8.4, max 9.8, n=3, 0 dropped for load), 196 fps, video 7.81 Mbit/s
+= rm-c8: median 47.3 s (min 44.4, max 49.5, n=3, 0 dropped for load), 38 fps, video 8.73 Mbit/s
+= rm-c8-angle: median 37.5 s (min 37.5, max 39.6, n=3, 0 dropped for load), 48 fps, video 10.08 Mbit/s
+= rm-c16-angle: median 34.9 s (min 34, max 37.6, n=3, 0 dropped for load), 52 fps, video 10.08 Mbit/s
+= rm-c8-angle-br: median 42.6 s (min 36.3, max 44.7, n=3, 0 dropped for load), 42 fps, video 3.53 Mbit/s
+= rm-c8-angle-br7810: median 36.0 s (min 35.6, max 39.3, n=3, 0 dropped for load), 50 fps, video 7.22 Mbit/s
+> lossless references: sinemotion still (PNG), Remotion --sequence --image-format=png
+  ref-nm 0 s
+  ref-rm 0 s
+  ref-nm (lossless) vs ref-rm: VMAF 75.90 (min 0.0), PSNR-Y 39.21 dB, SSIM 0.9630
+  nm-hw vs ref-nm: VMAF 93.24 (min 56.2), PSNR-Y 46.95 dB, SSIM 0.9964
+  nm-hw vs ref-rm: VMAF 73.36 (min 0.0), PSNR-Y 36.69 dB, SSIM 0.9606
+  nm-sw vs ref-nm: VMAF 92.71 (min 53.2), PSNR-Y 48.04 dB, SSIM 0.9956
+  nm-sw vs ref-rm: VMAF 73.30 (min 0.0), PSNR-Y 37.23 dB, SSIM 0.9604
+  rm-c8 vs ref-rm: VMAF 89.17 (min 39.4), PSNR-Y 39.04 dB, SSIM 0.9876
+  rm-c8 vs ref-nm: VMAF 70.93 (min 0.0), PSNR-Y 33.48 dB, SSIM 0.9601
+  rm-c8-angle vs ref-rm: VMAF 95.01 (min 88.0), PSNR-Y 42.26 dB, SSIM 0.9980
+  rm-c8-angle vs ref-nm: VMAF 72.06 (min 0.0), PSNR-Y 33.85 dB, SSIM 0.9613
+  rm-c8-angle-br vs ref-rm: VMAF 90.27 (min 57.9), PSNR-Y 40.48 dB, SSIM 0.9960
+  rm-c8-angle-br vs ref-nm: VMAF 69.06 (min 0.0), PSNR-Y 33.11 dB, SSIM 0.9601
+  rm-c8-angle-br7810 vs ref-rm: VMAF 93.01 (min 71.8), PSNR-Y 41.34 dB, SSIM 0.9973
+  rm-c8-angle-br7810 vs ref-nm: VMAF 70.68 (min 0.0), PSNR-Y 33.37 dB, SSIM 0.9608
+done: D:\novamotion-dev\bench\out\results.json

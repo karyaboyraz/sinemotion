@@ -1,0 +1,828 @@
+{
+ "env": {
+  "date": "2026-12-04T13:35:31.042Z",
+  "os": "Windows_NT 10.0.26200 x64",
+  "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor           ",
+  "threads": 16,
+  "ramGB": 31,
+  "gpu": "NVIDIA GeForce RTX 3090, 621.40",
+  "node": "v24.12.0",
+  "ffmpeg": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers\r",
+  "remotion": "4.0.533",
+  "sinemotion": "0.1.0 (n/a)"
+ },
+ "runs": [
+  {
+   "cfg": "nm-hw",
+   "run": 1,
+   "sec": 13,
+   "w": 1920,
+   "h": 1080,
+   "fps": 138.7,
+   "frames": 1800,
+   "codec": "h264 High yuvj420p pc/bt709",
+   "audio": "aac",
+   "lufs": -15.7,
+   "duration": 60,
+   "bytes": 30936844,
+   "mbps": 4.124912,
+   "videoMbps": 3.8623341333333334,
+   "color_range": "pc",
+   "color_space": "bt709",
+   "loaded": false,
+   "load": {
+    "before": {
+     "gpu": 0,
+     "cpu": 0,
+     "others": []
+    },
+    "during": [],
+    "after": {
+     "gpu": 0,
+     "cpu": 1,
+     "others": []
+    }
+   },
+   "cmd": "cli.mjs render D:\\novamotion-dev\\bench\\src\\Bench.tsx --remotion --public D:\\novamotion-dev\\bench\\public --encoder hardware -o D:\\novamotion-dev\\bench\\out\\nm-hw-1.mp4"
+  },
+  {
+   "cfg": "nm-sw",
+   "run": 1,
+   "sec": 9.8,
+   "w": 1920,
+   "h": 1080,
+   "fps": 184.5,
+   "frames": 1800,
+   "codec": "h264 High yuv420p tv/bt709",
+   "audio": "aac",
+   "lufs": -15.7,
+   "duration": 60,
+   "bytes": 60580370,
+   "mbps": 8.077382,
+   "videoMbps": 7.814801333333333,
+   "color_range": "tv",
+   "color_space": "bt709",
+   "loaded": false,
+   "load": {
+    "before": {
+     "gpu": 1,
+     "cpu": 1,
+     "others": []
+    },
+    "during": [],
+    "after": {
+     "gpu": 1,
+     "cpu": 4,
+     "others": []
+    }
+   },
+   "cmd": "cli.mjs render D:\\novamotion-dev\\bench\\src\\Bench.tsx --remotion --public D:\\novamotion-dev\\bench\\public --encoder software -o D:\\novamotion-dev\\bench\\out\\nm-sw-1.mp4"
+  },
+  {
+   "cfg": "rm-c8",
+   "run": 1,
+   "sec": 49.5,
+   "w": 1920,
+   "h": 1080,
+   "fps": 36.3,
+   "frames": 1800,
+   "codec": "h264 High yuvj420p pc/bt470bg",
+   "audio": "aac",
+   "lufs": -17.3,
+   "duration": 60.011,
+   "bytes": 67901911,
+   "mbps": 9.051928,
+   "videoMbps": 8.725286630784355,
+   "color_range": "pc",
+   "color_space": "bt470bg",
+   "loaded": false,
+   "load": {
+    "before": {
+     "gpu": 0,
+     "cpu": 1,
+     "others": []
+    },
+    "during": [],
+    "after": {
+     "gpu": 0,
+     "cpu": 5,
+     "others": []
+    }
+   },
+   "cmd": "remotion-cli.js render src/index.tsx Bench D:\\novamotion-dev\\bench\\out\\rm-c8-1.mp4 --concurrency=8 --public-dir=D:\\novamotion-dev\\bench\\public --overwrite --log=info"
+  },
+  {
+   "cfg": "rm-c8-angle",
+   "run": 1,
+   "sec": 39.6,
+   "w": 1920,
+   "h": 1080,
+   "fps": 45.4,
+   "frames": 1800,
+   "codec": "h264 High yuvj420p pc/bt470bg",
+   "audio": "aac",
+   "lufs": -17.3,
+   "duration": 60.011,
+   "bytes": 78059530,
+   "mbps": 10.406029,
+   "videoMbps": 10.079384379530419,
+   "color_range": "pc",
+   "color_space": "bt470bg",
+   "loaded": false,
+   "load": {
+    "before": {
+     "gpu": 0,
+     "cpu": 2,
+     "others": []
+    },
+    "during": [],
+    "after": {
+     "gpu": 2,
+     "cpu": 1,
+     "others": []
+    }
+   },
+   "cmd": "remotion-cli.js render src/index.tsx Bench D:\\novamotion-dev\\bench\\out\\rm-c8-angle-1.mp4 --concurrency=8 --public-dir=D:\\novamotion-dev\\bench\\public --gl=angle --overwrite --log=info"
+  },
+  {
+   "cfg": "rm-c16-angle",
+   "run": 1,
+   "sec": 37.6,
+   "w": 1920,
+   "h": 1080,
+   "fps": 47.9,
+   "frames": 1800,
+   "codec": "h264 High yuvj420p pc/bt470bg",
+   "audio": "aac",
+   "lufs": -17.3,
+   "duration": 60.011,
+   "bytes": 78062812,
+   "mbps": 10.406467,
+   "videoMbps": 10.079821899318459,
+   "color_range": "pc",
+   "color_space": "bt470bg",
+   "loaded": false,
+   "load": {
+    "before": {
+     "gpu": 0,
+     "cpu": 4,
+     "others": []
+    },
+    "during": [],
+    "after": {
+     "gpu": 0,
+     "cpu": 4,
+     "others": []
+    }
+   },
+   "cmd": "remotion-cli.js render src/index.tsx Bench D:\\novamotion-dev\\bench\\out\\rm-c16-angle-1.mp4 --concurrency=16 --public-dir=D:\\novamotion-dev\\bench\\public --gl=angle --overwrite --log=info"
+  },
+  {
+   "cfg": "rm-c8-angle-br",
+   "run": 1,
+   "sec": 42.6,
+   "w": 1920,
+   "h": 1080,
+   "fps": 42.3,
+   "frames": 1800,
+   "codec": "h264 High yuvj420p pc/bt470bg",
+   "audio": "aac",
+   "lufs": -17.3,
+   "duration": 60.011,
+   "bytes": 28928378,
+   "mbps": 3.85641,
+   "videoMbps": 3.5297650097482127,
+   "color_range": "pc",
+   "color_space": "bt470bg",
+   "loaded": false,
+   "load": {
+    "before": {
+     "gpu": 1,
+     "cpu": 7,
+     "others": []
+    },
+    "during": [],
+    "after": {
+     "gpu": 0,
+     "cpu": 6,
+     "others": []
+    }
+   },
+   "cmd": "remotion-cli.js render src/index.tsx Bench D:\\novamotion-dev\\bench\\out\\rm-c8-angle-br-1.mp4 --concurrency=8 --public-dir=D:\\novamotion-dev\\bench\\public --gl=angle --video-bitrate=3862k --overwrite --log=info"
+  },
+  {
+   "cfg": "rm-c8-angle-br7810",
+   "run": 1,
+   "sec": 39.3,
+   "w": 1920,
+   "h": 1080,
+   "fps": 45.8,
+   "frames": 1800,
+   "codec": "h264 High yuvj420p pc/bt470bg",
+   "audio": "aac",
+   "lufs": -17.3,
+   "duration": 60.011,
+   "bytes": 56645265,
+   "mbps": 7.551317,
+   "videoMbps": 7.224672543367049,
+   "color_range": "pc",
+   "color_space": "bt470bg",
+   "loaded": false,
+   "load": {
+    "before": {
+     "gpu": 0,
+     "cpu": 9,
+     "others": []
+    },
+    "during": [],
+    "after": {
+     "gpu": 0,
+     "cpu": 22,
+     "others": []
+    }
+   },
+   "cmd": "remotion-cli.js render src/index.tsx Bench D:\\novamotion-dev\\bench\\out\\rm-c8-angle-br7810-1.mp4 --concurrency=8 --public-dir=D:\\novamotion-dev\\bench\\public --gl=angle --video-bitrate=7810k --overwrite --log=info"
+  },
+  {
+   "cfg": "nm-hw",
+   "run": 2,
+   "sec": 12.2,
+   "w": 1920,
+   "h": 1080,
+   "fps": 147.6,
+   "frames": 1800,
+   "codec": "h264 High yuvj420p pc/bt709",
+   "audio": "aac",
+   "lufs": -15.7,
+   "duration": 60,
+   "bytes": 30805895,
+   "mbps": 4.107452,
+   "videoMbps": 3.8448742666666664,
+   "color_range": "pc",
+   "color_space": "bt709",
+   "loaded": false,
+   "load": {
+    "before": {
+     "gpu": 0,
+     "cpu": 6,
+     "others": []
+    },
+    "during": [],
+    "after": {
+     "gpu": 6,
+     "cpu": 11,
+     "others": []
+    }
+   },
+   "cmd": "cli.mjs render D:\\novamotion-dev\\bench\\src\\Bench.tsx --remotion --public D:\\novamotion-dev\\bench\\public --encoder hardware -o D:\\novamotion-dev\\bench\\out\\nm-hw-2.mp4"
+  },
+  {
+   "cfg": "nm-sw",
+   "run": 2,
+   "sec": 9.2,
+   "w": 1920,
+   "h": 1080,
+   "fps": 195.3,
+   "frames": 1800,
+   "codec": "h264 High yuv420p tv/bt709",
+   "audio": "aac",
+   "lufs": -15.7,
+   "duration": 60,
+   "bytes": 60578863,
+   "mbps": 8.077181,
+   "videoMbps": 7.814600400000001,
+   "color_range": "tv",
+   "color_space": "bt709",
+   "loaded": false,
+   "load": {
+    "before": {
+     "gpu": 0,
+     "cpu": 4,
+     "others": []
+    },
+    "during": [],
+    "after": {
+     "gpu": 0,
+     "cpu": 3,
+     "others": []
+    }
+   },
+   "cmd": "cli.mjs render D:\\novamotion-dev\\bench\\src\\Bench.tsx --remotion --public D:\\novamotion-dev\\bench\\public --encoder software -o D:\\novamotion-dev\\bench\\out\\nm-sw-2.mp4"
+  },
+  {
+   "cfg": "rm-c8",
+   "run": 2,
+   "sec": 47.3,
+   "w": 1920,
+   "h": 1080,
+   "fps": 38.1,
+   "frames": 1800,
+   "codec": "h264 High yuvj420p pc/bt470bg",
+   "audio": "aac",
+   "lufs": -17.3,
+   "duration": 60.011,
+   "bytes": 67889174,
+   "mbps": 9.05023,
+   "videoMbps": 8.723588675409507,
+   "color_range": "pc",
+   "color_space": "bt470bg",
+   "loaded": false,
+   "load": {
+    "before": {
+     "gpu": 0,
+     "cpu": 4,
+     "others": []
+    },
+    "during": [],
+    "after": {
+     "gpu": 0,
+     "cpu": 11,
+     "others": []
+    }
+   },
+   "cmd": "remotion-cli.js render src/index.tsx Bench D:\\novamotion-dev\\bench\\out\\rm-c8-2.mp4 --concurrency=8 --public-dir=D:\\novamotion-dev\\bench\\public --overwrite --log=info"
+  },
+  {
+   "cfg": "rm-c8-angle",
+   "run": 2,
+   "sec": 37.5,
+   "w": 1920,
+   "h": 1080,
+   "fps": 47.9,
+   "frames": 1800,
+   "codec": "h264 High yuvj420p pc/bt470bg",
+   "audio": "aac",
+   "lufs": -17.3,
+   "duration": 60.011,
+   "bytes": 78060496,
+   "mbps": 10.406158,
+   "videoMbps": 10.079513155921415,
+   "color_range": "pc",
+   "color_space": "bt470bg",
+   "loaded": false,
+   "load": {
+    "before": {
+     "gpu": 0,
+     "cpu": 9,
+     "others": []
+    },
+    "during": [],
+    "after": {
+     "gpu": 0,
+     "cpu": 1,
+     "others": []
+    }
+   },
+   "cmd": "remotion-cli.js render src/index.tsx Bench D:\\novamotion-dev\\bench\\out\\rm-c8-angle-2.mp4 --concurrency=8 --public-dir=D:\\novamotion-dev\\bench\\public --gl=angle --overwrite --log=info"
+  },
+  {
+   "cfg": "rm-c16-angle",
+   "run": 2,
+   "sec": 34.9,
+   "w": 1920,
+   "h": 1080,
+   "fps": 51.5,
+   "frames": 1800,
+   "codec": "h264 High yuvj420p pc/bt470bg",
+   "audio": "aac",
+   "lufs": -17.3,
+   "duration": 60.011,
+   "bytes": 78063296,
+   "mbps": 10.406531,
+   "videoMbps": 10.079886420822849,
+   "color_range": "pc",
+   "color_space": "bt470bg",
+   "loaded": false,
+   "load": {
+    "before": {
+     "gpu": 1,
+     "cpu": 0,
+     "others": []
+    },
+    "during": [],
+    "after": {
+     "gpu": 0,
+     "cpu": 10,
+     "others": []
+    }
+   },
+   "cmd": "remotion-cli.js render src/index.tsx Bench D:\\novamotion-dev\\bench\\out\\rm-c16-angle-2.mp4 --concurrency=16 --public-dir=D:\\novamotion-dev\\bench\\public --gl=angle --overwrite --log=info"
+  },
+  {
+   "cfg": "rm-c8-angle-br",
+   "run": 2,
+   "sec": 44.7,
+   "w": 1920,
+   "h": 1080,
+   "fps": 40.3,
+   "frames": 1800,
+   "codec": "h264 High yuvj420p pc/bt470bg",
+   "audio": "aac",
+   "lufs": -17.3,
+   "duration": 60.011,
+   "bytes": 28927261,
+   "mbps": 3.856261,
+   "videoMbps": 3.5296161037143188,
+   "color_range": "pc",
+   "color_space": "bt470bg",
+   "loaded": false,
+   "load": {
+    "before": {
+     "gpu": 0,
+     "cpu": 2,
+     "others": []
+    },
+    "during": [],
+    "after": {
+     "gpu": 0,
+     "cpu": 5,
+     "others": []
+    }
+   },
+   "cmd": "remotion-cli.js render src/index.tsx Bench D:\\novamotion-dev\\bench\\out\\rm-c8-angle-br-2.mp4 --concurrency=8 --public-dir=D:\\novamotion-dev\\bench\\public --gl=angle --video-bitrate=3862k --overwrite --log=info"
+  },
+  {
+   "cfg": "rm-c8-angle-br7810",
+   "run": 2,
+   "sec": 35.6,
+   "w": 1920,
+   "h": 1080,
+   "fps": 50.6,
+   "frames": 1800,
+   "codec": "h264 High yuvj420p pc/bt470bg",
+   "audio": "aac",
+   "lufs": -17.3,
+   "duration": 60.011,
+   "bytes": 56640070,
+   "mbps": 7.550625,
+   "videoMbps": 7.223980003665994,
+   "color_range": "pc",
+   "color_space": "bt470bg",
+   "loaded": false,
+   "load": {
+    "before": {
+     "gpu": 0,
+     "cpu": 0,
+     "others": []
+    },
+    "during": [],
+    "after": {
+     "gpu": 0,
+     "cpu": 1,
+     "others": []
+    }
+   },
+   "cmd": "remotion-cli.js render src/index.tsx Bench D:\\novamotion-dev\\bench\\out\\rm-c8-angle-br7810-2.mp4 --concurrency=8 --public-dir=D:\\novamotion-dev\\bench\\public --gl=angle --video-bitrate=7810k --overwrite --log=info"
+  },
+  {
+   "cfg": "nm-hw",
+   "run": 3,
+   "sec": 11,
+   "w": 1920,
+   "h": 1080,
+   "fps": 163.2,
+   "frames": 1800,
+   "codec": "h264 High yuvj420p pc/bt709",
+   "audio": "aac",
+   "lufs": -15.7,
+   "duration": 60,
+   "bytes": 30938764,
+   "mbps": 4.125168,
+   "videoMbps": 3.8625901333333332,
+   "color_range": "pc",
+   "color_space": "bt709",
+   "loaded": false,
+   "load": {
+    "before": {
+     "gpu": 0,
+     "cpu": 0,
+     "others": []
+    },
+    "during": [],
+    "after": {
+     "gpu": 2,
+     "cpu": 5,
+     "others": []
+    }
+   },
+   "cmd": "cli.mjs render D:\\novamotion-dev\\bench\\src\\Bench.tsx --remotion --public D:\\novamotion-dev\\bench\\public --encoder hardware -o D:\\novamotion-dev\\bench\\out\\nm-hw-3.mp4"
+  },
+  {
+   "cfg": "nm-sw",
+   "run": 3,
+   "sec": 8.4,
+   "w": 1920,
+   "h": 1080,
+   "fps": 213.4,
+   "frames": 1800,
+   "codec": "h264 High yuv420p tv/bt709",
+   "audio": "aac",
+   "lufs": -15.7,
+   "duration": 60,
+   "bytes": 60579031,
+   "mbps": 8.077204,
+   "videoMbps": 7.8146227999999995,
+   "color_range": "tv",
+   "color_space": "bt709",
+   "loaded": false,
+   "load": {
+    "before": {
+     "gpu": 0,
+     "cpu": 3,
+     "others": []
+    },
+    "during": [],
+    "after": {
+     "gpu": 0,
+     "cpu": 7,
+     "others": []
+    }
+   },
+   "cmd": "cli.mjs render D:\\novamotion-dev\\bench\\src\\Bench.tsx --remotion --public D:\\novamotion-dev\\bench\\public --encoder software -o D:\\novamotion-dev\\bench\\out\\nm-sw-3.mp4"
+  },
+  {
+   "cfg": "rm-c8",
+   "run": 3,
+   "sec": 44.4,
+   "w": 1920,
+   "h": 1080,
+   "fps": 40.5,
+   "frames": 1800,
+   "codec": "h264 High yuvj420p pc/bt470bg",
+   "audio": "aac",
+   "lufs": -17.3,
+   "duration": 60.011,
+   "bytes": 67901911,
+   "mbps": 9.051928,
+   "videoMbps": 8.725286630784355,
+   "color_range": "pc",
+   "color_space": "bt470bg",
+   "loaded": false,
+   "load": {
+    "before": {
+     "gpu": 0,
+     "cpu": 1,
+     "others": []
+    },
+    "during": [],
+    "after": {
+     "gpu": 1,
+     "cpu": 3,
+     "others": []
+    }
+   },
+   "cmd": "remotion-cli.js render src/index.tsx Bench D:\\novamotion-dev\\bench\\out\\rm-c8-3.mp4 --concurrency=8 --public-dir=D:\\novamotion-dev\\bench\\public --overwrite --log=info"
+  },
+  {
+   "cfg": "rm-c8-angle",
+   "run": 3,
+   "sec": 37.5,
+   "w": 1920,
+   "h": 1080,
+   "fps": 48.1,
+   "frames": 1800,
+   "codec": "h264 High yuvj420p pc/bt470bg",
+   "audio": "aac",
+   "lufs": -17.3,
+   "duration": 60.011,
+   "bytes": 78061175,
+   "mbps": 10.406248,
+   "videoMbps": 10.079603672660012,
+   "color_range": "pc",
+   "color_space": "bt470bg",
+   "loaded": false,
+   "load": {
+    "before": {
+     "gpu": 0,
+     "cpu": 0,
+     "others": []
+    },
+    "during": [],
+    "after": {
+     "gpu": 0,
+     "cpu": 9,
+     "others": []
+    }
+   },
+   "cmd": "remotion-cli.js render src/index.tsx Bench D:\\novamotion-dev\\bench\\out\\rm-c8-angle-3.mp4 --concurrency=8 --public-dir=D:\\novamotion-dev\\bench\\public --gl=angle --overwrite --log=info"
+  },
+  {
+   "cfg": "rm-c16-angle",
+   "run": 3,
+   "sec": 34,
+   "w": 1920,
+   "h": 1080,
+   "fps": 53,
+   "frames": 1800,
+   "codec": "h264 High yuvj420p pc/bt470bg",
+   "audio": "aac",
+   "lufs": -17.3,
+   "duration": 60.011,
+   "bytes": 78065690,
+   "mbps": 10.40685,
+   "videoMbps": 10.080205562313575,
+   "color_range": "pc",
+   "color_space": "bt470bg",
+   "loaded": false,
+   "load": {
+    "before": {
+     "gpu": 0,
+     "cpu": 9,
+     "others": []
+    },
+    "during": [],
+    "after": {
+     "gpu": 0,
+     "cpu": 1,
+     "others": []
+    }
+   },
+   "cmd": "remotion-cli.js render src/index.tsx Bench D:\\novamotion-dev\\bench\\out\\rm-c16-angle-3.mp4 --concurrency=16 --public-dir=D:\\novamotion-dev\\bench\\public --gl=angle --overwrite --log=info"
+  },
+  {
+   "cfg": "rm-c8-angle-br",
+   "run": 3,
+   "sec": 36.3,
+   "w": 1920,
+   "h": 1080,
+   "fps": 49.6,
+   "frames": 1800,
+   "codec": "h264 High yuvj420p pc/bt470bg",
+   "audio": "aac",
+   "lufs": -17.3,
+   "duration": 60.011,
+   "bytes": 28924857,
+   "mbps": 3.85594,
+   "videoMbps": 3.5292956291346584,
+   "color_range": "pc",
+   "color_space": "bt470bg",
+   "loaded": false,
+   "load": {
+    "before": {
+     "gpu": 0,
+     "cpu": 1,
+     "others": []
+    },
+    "during": [],
+    "after": {
+     "gpu": 0,
+     "cpu": 3,
+     "others": []
+    }
+   },
+   "cmd": "remotion-cli.js render src/index.tsx Bench D:\\novamotion-dev\\bench\\out\\rm-c8-angle-br-3.mp4 --concurrency=8 --public-dir=D:\\novamotion-dev\\bench\\public --gl=angle --video-bitrate=3862k --overwrite --log=info"
+  },
+  {
+   "cfg": "rm-c8-angle-br7810",
+   "run": 3,
+   "sec": 36,
+   "w": 1920,
+   "h": 1080,
+   "fps": 49.9,
+   "frames": 1800,
+   "codec": "h264 High yuvj420p pc/bt470bg",
+   "audio": "aac",
+   "lufs": -17.3,
+   "duration": 60.011,
+   "bytes": 56646235,
+   "mbps": 7.551446,
+   "videoMbps": 7.224801852993617,
+   "color_range": "pc",
+   "color_space": "bt470bg",
+   "loaded": false,
+   "load": {
+    "before": {
+     "gpu": 1,
+     "cpu": 0,
+     "others": []
+    },
+    "during": [],
+    "after": {
+     "gpu": 0,
+     "cpu": 1,
+     "others": []
+    }
+   },
+   "cmd": "remotion-cli.js render src/index.tsx Bench D:\\novamotion-dev\\bench\\out\\rm-c8-angle-br7810-3.mp4 --concurrency=8 --public-dir=D:\\novamotion-dev\\bench\\public --gl=angle --video-bitrate=7810k --overwrite --log=info"
+  }
+ ],
+ "quality": [
+  {
+   "name": "ref-nm (lossless)",
+   "ref": "ref-rm",
+   "vmaf": 75.904665,
+   "vmafMin": 0,
+   "psnrY": 39.208624,
+   "ssim": 0.963005,
+   "frames": 1800
+  },
+  {
+   "name": "nm-hw",
+   "ref": "ref-nm",
+   "vmaf": 93.239631,
+   "vmafMin": 56.179812,
+   "psnrY": 46.951528,
+   "ssim": 0.996368,
+   "frames": 1800
+  },
+  {
+   "name": "nm-hw",
+   "ref": "ref-rm",
+   "vmaf": 73.358803,
+   "vmafMin": 0,
+   "psnrY": 36.688116,
+   "ssim": 0.960593,
+   "frames": 1800
+  },
+  {
+   "name": "nm-sw",
+   "ref": "ref-nm",
+   "vmaf": 92.707824,
+   "vmafMin": 53.173679,
+   "psnrY": 48.044717,
+   "ssim": 0.995583,
+   "frames": 1800
+  },
+  {
+   "name": "nm-sw",
+   "ref": "ref-rm",
+   "vmaf": 73.297725,
+   "vmafMin": 0,
+   "psnrY": 37.232075,
+   "ssim": 0.96038,
+   "frames": 1800
+  },
+  {
+   "name": "rm-c8",
+   "ref": "ref-rm",
+   "vmaf": 89.165229,
+   "vmafMin": 39.445766,
+   "psnrY": 39.044593,
+   "ssim": 0.987569,
+   "frames": 1800
+  },
+  {
+   "name": "rm-c8",
+   "ref": "ref-nm",
+   "vmaf": 70.929853,
+   "vmafMin": 0,
+   "psnrY": 33.479411,
+   "ssim": 0.960087,
+   "frames": 1800
+  },
+  {
+   "name": "rm-c8-angle",
+   "ref": "ref-rm",
+   "vmaf": 95.010551,
+   "vmafMin": 88.029413,
+   "psnrY": 42.257697,
+   "ssim": 0.998033,
+   "frames": 1800
+  },
+  {
+   "name": "rm-c8-angle",
+   "ref": "ref-nm",
+   "vmaf": 72.056628,
+   "vmafMin": 0,
+   "psnrY": 33.850339,
+   "ssim": 0.961275,
+   "frames": 1800
+  },
+  {
+   "name": "rm-c8-angle-br",
+   "ref": "ref-rm",
+   "vmaf": 90.272544,
+   "vmafMin": 57.904265,
+   "psnrY": 40.481694,
+   "ssim": 0.99597,
+   "frames": 1800
+  },
+  {
+   "name": "rm-c8-angle-br",
+   "ref": "ref-nm",
+   "vmaf": 69.064929,
+   "vmafMin": 0,
+   "psnrY": 33.105415,
+   "ssim": 0.960146,
+   "frames": 1800
+  },
+  {
+   "name": "rm-c8-angle-br7810",
+   "ref": "ref-rm",
+   "vmaf": 93.009274,
+   "vmafMin": 71.813815,
+   "psnrY": 41.33778,
+   "ssim": 0.99735,
+   "frames": 1800
+  },
+  {
+   "name": "rm-c8-angle-br7810",
+   "ref": "ref-nm",
+   "vmaf": 70.68188,
+   "vmafMin": 0,
+   "psnrY": 33.371144,
+   "ssim": 0.960841,
+   "frames": 1800
+  }
+ ]
+}

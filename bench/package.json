@@ -1,0 +1,15 @@
+{
+  "name": "sinemotion-bench",
+  "private": true,
+  "type": "module",
+  "description": "Benchmark: the same composition rendered by sinemotion (--remotion) and by Remotion. Remotion is only a dev dependency of this folder, never of sinemotion.",
+  "scripts": {
+    "bench": "node run.mjs"
+  },
+  "devDependencies": {
+    "@remotion/cli": "4.0.533",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.533"
+  }
+}
