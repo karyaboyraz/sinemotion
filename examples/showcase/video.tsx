@@ -1,130 +1,141 @@
-// The README demo. Rendered with: npx sinemotion render examples/showcase/video.tsx -o showcase.mp4
-// No assets: everything is HTML and CSS, animated with sinemotion's spring/interpolate.
-import React from 'react';
-import {AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig, interpolate, spring, Easing} from 'sinemotion';
+// The README demo, rendered with sinemotion: npx sinemotion render examples/showcase/video.tsx -o showcase.mp4
+// The code on the left is what draws the scene on the right: a three.js canvas plus crisp React DOM on top.
+// Numbers: bench/RESULTS.md (60 s of 1080p30, RTX 3090 + Ryzen 9800X3D).
+import React, {useLayoutEffect, useRef} from 'react';
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
+import {AbsoluteFill, useCurrentFrame, interpolate, Easing} from 'sinemotion';
 
 export const config = {width: 1280, height: 720, fps: 30, durationInFrames: 360};
 
+const W = 1280, H = 720;
 const SANS = '"Segoe UI", "SF Pro Display", Helvetica, Arial, sans-serif';
 const MONO = 'Consolas, Menlo, "SF Mono", monospace';
-const ACCENT = '#ff6a3d', ACCENT2 = '#ffc24b', INK = '#f4f1ea', DIM = '#8d8a83', BG = '#0d0c0b';
+const BG = '#141210', PANEL = '#1c1916', LINE = '#2c2824', INK = '#f2eee8', DIM = '#97918a', ACCENT = '#ff6a3d';
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+const ease = {...clamp, easing: Easing.inOut(Easing.cubic)};
 
-const useSpring = (delay = 0, damping = 14) => { const f = useCurrentFrame(), {fps} = useVideoConfig(); return spring({frame: f - delay, fps, config: {damping}}); };
+// ---------- the scene: one studio-lit object, a shadow, a slow camera ----------
+type World = {r: THREE.WebGLRenderer; scene: THREE.Scene; cam: THREE.PerspectiveCamera; knot: THREE.Mesh};
+function build(canvas: HTMLCanvasElement): World {
+	const r = new THREE.WebGLRenderer({canvas, antialias: true, preserveDrawingBuffer: true});
+	r.setSize(W, H, false);
+	r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+	r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+	const scene = new THREE.Scene();
+	scene.background = new THREE.Color('#e9e4dc');
+	scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
+	const cam = new THREE.PerspectiveCamera(32, W / H, 0.1, 100);
+	const key = new THREE.DirectionalLight('#ffffff', 2.2);
+	key.position.set(3, 6, 4); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6;
+	Object.assign(key.shadow.camera, {left: -4, right: 4, top: 4, bottom: -4});
+	scene.add(key);
+	const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({opacity: 0.18}));
+	floor.rotation.x = -Math.PI / 2; floor.position.y = -1.25; floor.receiveShadow = true; scene.add(floor);
+	const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(0.85, 0.3, 320, 48),
+		new THREE.MeshPhysicalMaterial({color: ACCENT, roughness: 0.22, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.08}));
+	knot.castShadow = true; scene.add(knot);
+	return {r, scene, cam, knot};
+}
 
-/** Slow drifting light behind everything. */
-const Backdrop = () => {
+const Scene = () => {
 	const f = useCurrentFrame();
-	const blob = (x: number, y: number, c: string, s: number) => (
-		<div style={{position: 'absolute', left: x, top: y, width: s, height: s, borderRadius: '50%', background: c, filter: 'blur(120px)', opacity: 0.35}} />
-	);
+	const ref = useRef<HTMLCanvasElement>(null), world = useRef<World | null>(null);
+	useLayoutEffect(() => {   // runs inside the frame's flushSync, before sinemotion captures it
+		const w = (world.current ??= build(ref.current!));
+		w.knot.rotation.set(f / 70, f / 40, 0);
+		w.knot.position.y = Math.sin(f / 30) * 0.08;
+		const a = interpolate(f, [0, 360], [-0.35, 0.45]);
+		w.cam.position.set(Math.sin(a) * 6.4, 1.3, Math.cos(a) * 6.4);
+		w.cam.lookAt(0, -0.1, 0);
+		w.r.render(w.scene, w.cam);
+	}, [f]);
+	return <canvas ref={ref} width={W} height={H} style={{position: 'absolute', inset: 0, width: W, height: H}} />;
+};
+
+// ---------- the code that draws it ----------
+const CODE: [string, string][][] = [
+	[['t', 'const '], ['v', 'f'], ['t', ' = '], ['f', 'useCurrentFrame'], ['t', '();']],
+	[['f', 'useLayoutEffect'], ['t', '(() => {']],
+	[['t', '  knot.rotation.y = '], ['v', 'f'], ['t', ' / 40;']],
+	[['t', '  renderer.'], ['f', 'render'], ['t', '(scene, camera);']],
+	[['t', '}, ['], ['v', 'f'], ['t', ']);']],
+	[['t', 'return <><'], ['k', 'canvas'], ['t', ' ref={ref} />']],
+	[['t', '  <'], ['k', 'h1'], ['t', '>Hello, video</'], ['k', 'h1'], ['t', '></>;']],
+];
+const COLOR: Record<string, string> = {k: '#ff8a65', t: '#d6d1ca', f: '#86c6ff', v: '#f0c674'};
+
+const Code = () => {
+	const f = useCurrentFrame();
+	let left = Math.floor(interpolate(f, [8, 95], [0, 190], clamp));
 	return (
-		<AbsoluteFill style={{background: BG, overflow: 'hidden'}}>
-			{blob(200 + Math.sin(f / 40) * 120, 80 + Math.cos(f / 55) * 60, ACCENT, 520)}
-			{blob(760 + Math.cos(f / 47) * 140, 300 + Math.sin(f / 38) * 80, ACCENT2, 440)}
-			<AbsoluteFill style={{backgroundImage: 'radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px)', backgroundSize: '28px 28px'}} />
-		</AbsoluteFill>
+		<div style={{font: `500 23px/1.8 ${MONO}`, whiteSpace: 'pre'}}>
+			{CODE.map((row, i) => (
+				<div key={i}>{row.map(([k, txt], j) => { const n = Math.max(0, Math.min(txt.length, left)); left -= txt.length; return <span key={j} style={{color: COLOR[k]}}>{txt.slice(0, n)}</span>; })}</div>
+			))}
+		</div>
 	);
 };
 
-const Title = () => {
+/** Frame counter: 1800 frames in `sec` seconds, the race compressed so the slower engine takes 100 frames. */
+const Lane = ({name, sec, color}: {name: string; sec: number; color: string}) => {
 	const f = useCurrentFrame();
-	const word = 'sinemotion';
-	const out = interpolate(f, [70, 90], [1, 0], clamp);
+	const p = interpolate(f, [175, 175 + (100 * sec) / 34.9], [0, 1], clamp);
 	return (
-		<AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', opacity: out}}>
-			<div style={{display: 'flex', font: `800 132px ${SANS}`, color: INK, letterSpacing: -4}}>
-				{word.split('').map((ch, i) => {
-					const s = useSpring(i * 3, 11);
-					return <span key={i} style={{display: 'inline-block', transform: `translateY(${(1 - s) * 90}px) rotate(${(1 - s) * 12}deg)`, opacity: s, color: i >= 4 ? ACCENT : INK}}>{ch}</span>;
-				})}
+		<div style={{display: 'flex', alignItems: 'center', gap: 18}}>
+			<div style={{font: `600 20px ${SANS}`, color: INK, width: 130}}>{name}</div>
+			<div style={{flex: 1, height: 8, borderRadius: 4, background: 'rgba(255,255,255,0.14)'}}><div style={{width: `${p * 100}%`, height: '100%', borderRadius: 4, background: color}} /></div>
+			<div style={{font: `600 22px ${MONO}`, color: p >= 1 ? INK : DIM, width: 250, textAlign: 'right', whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums'}}>
+				{String(Math.round(p * 1800)).padStart(4, ' ')} / 1800 · {(p * sec).toFixed(1).padStart(4, ' ')} s
 			</div>
-			<div style={{font: `500 30px ${SANS}`, color: DIM, marginTop: 8, opacity: interpolate(f, [30, 50], [0, 1], clamp)}}>
-				React → MP4, drawn by Chrome straight into the GPU
-			</div>
-		</AbsoluteFill>
-	);
-};
-
-const STAGES = ['React DOM', 'HTML-in-Canvas', 'WebGL texture', 'WebCodecs', 'MP4'];
-const Pipeline = () => {
-	const f = useCurrentFrame();
-	const cmd = 'npx sinemotion render video.tsx';
-	const typed = cmd.slice(0, Math.floor(interpolate(f, [5, 45], [0, cmd.length], clamp)));
-	const out = interpolate(f, [105, 120], [1, 0], clamp);
-	return (
-		<AbsoluteFill style={{padding: '96px 90px', opacity: out}}>
-			<div style={{font: `600 26px ${MONO}`, color: INK, background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 14, padding: '22px 28px', width: 700}}>
-				<span style={{color: ACCENT}}>$ </span>{typed}<span style={{opacity: f % 30 < 15 ? 1 : 0}}>▍</span>
-			</div>
-			<div style={{display: 'flex', alignItems: 'center', gap: 14, marginTop: 110}}>
-				{STAGES.map((s, i) => {
-					const p = useSpring(40 + i * 10, 13);
-					const lit = f > 52 + i * 10;
-					return (
-						<React.Fragment key={s}>
-							{i > 0 && <div style={{width: 34, height: 3, background: lit ? ACCENT : 'rgba(255,255,255,0.15)', transform: `scaleX(${p})`, transformOrigin: 'left'}} />}
-							<div style={{font: `600 22px ${SANS}`, color: lit ? BG : INK, background: lit ? (i === STAGES.length - 1 ? ACCENT2 : ACCENT) : 'rgba(255,255,255,0.08)', borderRadius: 999, padding: '14px 22px', transform: `scale(${0.6 + p * 0.4})`, opacity: p, boxShadow: lit ? `0 0 32px ${ACCENT}88` : 'none', whiteSpace: 'nowrap'}}>{s}</div>
-						</React.Fragment>
-					);
-				})}
-			</div>
-			<div style={{font: `500 24px ${SANS}`, color: DIM, marginTop: 56, opacity: interpolate(f, [80, 95], [0, 1], clamp)}}>
-				No screenshots. No PNG pipe. The browser encodes the frames itself.
-			</div>
-		</AbsoluteFill>
-	);
-};
-
-/** Bars grow at each engine's real speed: 60 s of 1080p30 video, RTX 3090 + 9800X3D (bench/RESULTS.md). */
-const Race = () => {
-	const f = useCurrentFrame();
-	const T = 75;   // the slow engine's bar fills in T frames; times are proportional
-	const rows = [{name: 'sinemotion', sec: 9.8, color: ACCENT}, {name: 'Remotion', sec: 34.9, color: '#6f6c66'}];
-	return (
-		<AbsoluteFill style={{padding: '110px 90px', opacity: interpolate(f, [110, 120], [1, 0], clamp)}}>
-			<div style={{font: `700 40px ${SANS}`, color: INK}}>60 s of 1080p30 video</div>
-			<div style={{font: `500 22px ${SANS}`, color: DIM, marginTop: 6}}>same composition, same machine (RTX 3090 + Ryzen 9800X3D)</div>
-			<div style={{marginTop: 64, display: 'flex', flexDirection: 'column', gap: 34}}>
-				{rows.map((r) => {
-					const p = interpolate(f, [8, 8 + (T * r.sec) / 34.9], [0, 1], {...clamp, easing: Easing.linear});
-					const shown = (p * r.sec).toFixed(1);
-					return (
-						<div key={r.name} style={{display: 'flex', alignItems: 'center', gap: 24}}>
-							<div style={{font: `600 26px ${SANS}`, color: INK, width: 190}}>{r.name}</div>
-							<div style={{flex: 1, height: 44, background: 'rgba(255,255,255,0.06)', borderRadius: 10, overflow: 'hidden'}}>
-								<div style={{width: `${p * 100 * (r.sec / 34.9)}%`, height: '100%', background: r.color, borderRadius: 10}} />
-							</div>
-							<div style={{font: `700 30px ${MONO}`, color: p >= 1 ? r.color === ACCENT ? ACCENT2 : INK : DIM, width: 120, textAlign: 'right'}}>{shown} s</div>
-						</div>
-					);
-				})}
-			</div>
-			<div style={{font: `600 26px ${SANS}`, color: INK, marginTop: 54, opacity: interpolate(f, [40, 55], [0, 1], clamp)}}>
-				3.5× faster, at higher quality: <span style={{color: ACCENT2}}>VMAF 97.2</span> vs 95.0 at a similar file size
-			</div>
-		</AbsoluteFill>
-	);
-};
-
-const Outro = () => {
-	const s = useSpring(0, 15);
-	return (
-		<AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', transform: `scale(${0.9 + s * 0.1})`, opacity: s}}>
-			<div style={{font: `800 52px ${SANS}`, color: INK, textAlign: 'center', whiteSpace: 'nowrap'}}>This video was rendered with <span style={{color: ACCENT}}>sinemotion</span>.</div>
-			<div style={{font: `500 26px ${MONO}`, color: DIM, marginTop: 18}}>examples/showcase/video.tsx · github.com/karyaboyraz/sinemotion</div>
-		</AbsoluteFill>
+		</div>
 	);
 };
 
 export default function Showcase() {
+	const f = useCurrentFrame();
+	// the output panel grows from the right half to the whole frame
+	const g = interpolate(f, [125, 165], [0, 1], ease);
+	const box = {x: interpolate(g, [0, 1], [628, 0]), y: interpolate(g, [0, 1], [150, 0]), w: interpolate(g, [0, 1], [612, W])};
+	const s = box.w / W;
+	const codeOut = interpolate(f, [125, 150], [1, 0], clamp);
+	const end = interpolate(f, [272, 290], [0, 1], clamp);
 	return (
-		<AbsoluteFill>
-			<Backdrop />
-			<Sequence from={0} durationInFrames={90}><Title /></Sequence>
-			<Sequence from={90} durationInFrames={120}><Pipeline /></Sequence>
-			<Sequence from={210} durationInFrames={120}><Race /></Sequence>
-			<Sequence from={330}><Outro /></Sequence>
+		<AbsoluteFill style={{background: BG}}>
+			{/* header + code */}
+			<div style={{position: 'absolute', left: 48, top: 44, opacity: codeOut}}>
+				<div style={{font: `800 34px ${SANS}`, color: INK}}>sine<span style={{color: ACCENT}}>motion</span> <span style={{font: `500 22px ${SANS}`, color: DIM, marginLeft: 10}}>React in, MP4 out</span></div>
+			</div>
+			<div style={{position: 'absolute', left: 40, top: 150, width: 560, height: 344, background: PANEL, border: `1px solid ${LINE}`, borderRadius: 10, padding: '26px 26px', opacity: codeOut}}>
+				<Code />
+			</div>
+			{/* output: the three.js canvas with React DOM on top, scaled into its panel */}
+			<div style={{position: 'absolute', left: box.x, top: box.y, width: box.w, height: box.w * (H / W), overflow: 'hidden', borderRadius: 10 * (1 - g), opacity: interpolate(f, [92, 110], [0, 1], clamp)}}>
+				<div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transform: `scale(${s})`, transformOrigin: '0 0'}}>
+					<Scene />
+					<div style={{position: 'absolute', left: 64, top: 52, font: `800 64px ${SANS}`, color: '#1d1a17', letterSpacing: -1.5}}>Hello, video</div>
+				</div>
+			</div>
+			{/* the race, as a strip over the full-frame scene */}
+			<div style={{position: 'absolute', left: 0, right: 0, bottom: 0, padding: '22px 48px 26px', background: 'rgba(20,18,16,0.88)', display: 'flex', flexDirection: 'column', gap: 12,
+				transform: `translateY(${interpolate(f, [160, 175], [140, 0], ease)}px)`}}>
+				<Lane name="sinemotion" sec={9.8} color={ACCENT} />
+				<Lane name="Remotion" sec={34.9} color="#8a847c" />
+			</div>
+			{/* the claim, held until the loop restarts */}
+			<AbsoluteFill style={{background: BG, opacity: end, alignItems: 'center', justifyContent: 'center'}}>
+				<div style={{display: 'flex', gap: 90, alignItems: 'flex-end'}}>
+					<div style={{textAlign: 'center'}}>
+						<div style={{font: `800 150px/1 ${SANS}`, color: ACCENT, fontVariantNumeric: 'tabular-nums'}}>9.8<span style={{fontSize: 60, color: DIM}}> s</span></div>
+						<div style={{font: `600 28px ${SANS}`, color: INK, marginTop: 14}}>sinemotion</div>
+					</div>
+					<div style={{textAlign: 'center'}}>
+						<div style={{font: `800 150px/1 ${SANS}`, color: '#6f6a63', fontVariantNumeric: 'tabular-nums'}}>34.9<span style={{fontSize: 60}}> s</span></div>
+						<div style={{font: `600 28px ${SANS}`, color: DIM, marginTop: 14}}>Remotion</div>
+					</div>
+				</div>
+				<div style={{font: `500 24px ${SANS}`, color: DIM, marginTop: 40}}>60 s of 1080p30 · same machine · VMAF 97.2 vs 95.0 · this video: rendered with sinemotion</div>
+			</AbsoluteFill>
 		</AbsoluteFill>
 	);
 }

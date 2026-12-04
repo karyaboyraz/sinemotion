@@ -1,6 +1,6 @@
 # sinemotion
 
-![The demo video: rendered with sinemotion from examples/showcase/video.tsx](docs/demo.webp)
+![Demo: the code on the left draws the three.js scene on the right; then the render race. This video was rendered with sinemotion (examples/showcase/video.tsx).](docs/demo.webp)
 
 Render React compositions to MP4, fast. Chrome paints your DOM straight into a GPU texture
 ([HTML-in-Canvas](https://github.com/WICG/html-in-canvas)), WebCodecs encodes it inside the browser

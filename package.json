@@ -56,8 +56,10 @@
   },
   "devDependencies": {
     "@types/react": "^19.1.0",
+    "@types/three": "^0.187.0",
     "react": "19.1.0",
     "react-dom": "19.1.0",
+    "three": "^0.187.0",
     "typescript": "^5.9.3"
   },
   "types": "./dist/index.d.ts",
