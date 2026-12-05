@@ -13,8 +13,12 @@ no per-frame round trips between Node and the browser.
 > version for production use.
 
 ```bash
-npx sinemotion render examples/hello/video.tsx -o hello.mp4
+npm install sinemotion react react-dom
+npx sinemotion render my-video.tsx -o out.mp4
 ```
+
+In a clone of this repo, after `npm install`, `npx sinemotion render examples/hello/video.tsx -o hello.mp4` renders the
+bundled example.
 
 ## How fast
 

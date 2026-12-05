@@ -146,7 +146,8 @@ bench/real/run.sh      # sinemotion --encoder software ×2, then Remotion --conc
 - One machine and one OS (Windows 11, RTX 3090, 9800X3D). Linux and macOS are not measured. On Windows, Remotion encodes on the CPU
   (x264); sinemotion encodes inside Chrome (NVENC or Chrome's software encoder).
 - The two engines run different browsers: Chrome 158 for sinemotion, which needs HTML-in-Canvas, and Remotion's pinned Chrome Headless Shell 149.
-- sinemotion's encoder is VBR with a target of `w·h·fps·0.26` (16.2 Mbit/s at 1080p30) and no CLI option to change it. On this content it
+- (First run only; superseded by `--qp`, see the update at the top.) In that run sinemotion's encoder was VBR with a target of
+  `w·h·fps·0.26` (16.2 Mbit/s at 1080p30) and had no CLI option to change it. On this content it
   produced 3.86 Mbit/s with NVENC and 7.81 Mbit/s with the software encoder. Remotion was therefore also run at those two bitrates
   (x264 ABR reached 3.53 and 7.22 Mbit/s). The bitrates are close but not exactly equal.
 - At similar bitrate, quality is mixed. sinemotion has the higher overall VMAF at about 3.9 Mbit/s (93.2 vs 90.3) and is about the same at about 7.5 Mbit/s

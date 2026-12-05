@@ -1,0 +1,45 @@
+# Publishes sinemotion to npm with trusted publishing (OIDC): no npm token is stored anywhere.
+# One-time setup on npmjs.com: package sinemotion → Settings → Trusted Publisher → GitHub Actions,
+#   owner karyaboyraz, repository sinemotion, workflow filename publish.yml (environment: npm).
+# Release flow: bump "version" in package.json, commit, tag vX.Y.Z, publish a GitHub release for that tag.
+name: Publish to npm
+on:
+  release: {types: [published]}
+  workflow_dispatch:
+    inputs:
+      dry_run: {description: 'npm publish --dry-run (nothing is uploaded)', type: boolean, default: true}
+permissions: {contents: read}
+concurrency: {group: npm-publish, cancel-in-progress: false}
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm                  # optional protection rules (required reviewer) live on this environment
+    permissions:
+      contents: read
+      id-token: write                 # OIDC token for npm trusted publishing (and provenance)
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803   # v6.1.0
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38   # v6.5.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: npm 11.5.1+ (trusted publishing needs it)
+        run: npm install -g npm@^11.5.1 && npm --version
+      - name: Tag matches package.json version
+        if: github.event_name == 'release'
+        env: {TAG: '${{ github.event.release.tag_name }}'}
+        run: |
+          v=$(node -p "require('./package.json').version")
+          [ "$TAG" = "v$v" ] || { echo "release tag $TAG != package.json v$v"; exit 1; }
+      - run: npm ci
+      - run: npm run build            # tsc → dist/*.d.ts (prepack runs it again)
+      - run: npm run test:unit        # full `npm test` needs Chrome with a GPU; not available on hosted runners
+      - name: Show package contents
+        run: npm pack --dry-run
+      - name: Publish
+        env:
+          # npm refuses --provenance for private repositories; add it once the repo is public.
+          PROVENANCE: ${{ github.event.repository.private == false && '--provenance' || '' }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '--dry-run' || '' }}
+        run: npm publish --access public $PROVENANCE $DRY_RUN
