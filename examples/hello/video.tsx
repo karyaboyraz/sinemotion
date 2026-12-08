@@ -1,4 +1,4 @@
-// npx sinemotion render examples/hello/video.tsx -o hello.mp4
+// npx sinemotion render examples/hello/video.tsx -o hello.mp4   (from an npm install: node_modules/sinemotion/examples/hello/video.tsx)
 import React from 'react';
 import {AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig, interpolate, spring, Easing} from 'sinemotion';
 

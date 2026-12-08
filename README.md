@@ -13,12 +13,13 @@ no per-frame round trips between Node and the browser.
 > version for production use.
 
 ```bash
+mkdir my-video && cd my-video && npm init -y
 npm install sinemotion react react-dom
-npx sinemotion render my-video.tsx -o out.mp4
+npx sinemotion render node_modules/sinemotion/examples/hello/video.tsx -o hello.mp4
 ```
 
-In a clone of this repo, after `npm install`, `npx sinemotion render examples/hello/video.tsx -o hello.mp4` renders the
-bundled example.
+That renders the bundled 5-second [hello example](examples/hello/video.tsx) ([here is the MP4 it makes](https://github.com/karyaboyraz/sinemotion/releases/download/v0.1.1/hello.mp4)).
+Copy it next to your project to start your own video, and see [Requirements](#requirements) first: Chrome 157+, ffmpeg and Node 22.6+.
 
 ## How fast
 
@@ -170,7 +171,8 @@ Copyright (C) 2026 karyaboyraz.
 - **Free for personal and noncommercial use:** learning, experiments, hobby projects, personal videos,
   and use by schools, charities, research and public institutions.
 - **Commercial use needs a commercial license:** companies, client work, monetized channels, products
-  and services built on sinemotion. Contact **sinemotion@karyaboyraz.stream**.
+  and services built on sinemotion. Small creators (under $1,000 a year from videos made with it) are free; creators
+  and teams of up to 3 people pay $99 a year. Tiers and how to buy: [COMMERCIAL.md](COMMERCIAL.md).
 - **The license covers sinemotion's code.** It puts no license terms on the videos you make.
 
 This is not an OSI open-source license. Contributions are accepted under the [CLA](CLA.md); see

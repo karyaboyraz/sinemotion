@@ -1,6 +1,6 @@
 {
   "name": "sinemotion",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Render React to MP4 fast: Chrome draws the DOM straight into a GPU texture, WebCodecs encodes on the hardware encoder.",
   "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
@@ -25,6 +25,8 @@
     "cli.mjs",
     "src",
     "dist",
+    "examples/hello",
+    "COMMERCIAL.md",
     "README.md",
     "LICENSE"
   ],
