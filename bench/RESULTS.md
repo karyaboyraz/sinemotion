@@ -6,7 +6,8 @@
 The first run below used the encoders' VBR. Chrome's H.264 encoders ignored the target bitrate there
 (0.5 and 20 Mbit/s gave byte-identical files) and undershot to ~3.9 Mbit/s, which cost quality on the
 detailed `cards` scene. sinemotion now uses WebCodecs' quantizer mode, default qp 23. Same machine,
-same composition, 2 runs each, VMAF against sinemotion's own lossless frames:
+same composition, 2 runs each. Each MP4 is scored against its own engine's lossless PNG frames (sinemotion configs
+against sinemotion's, Remotion configs against Remotion's; see [Results: quality](#results-quality)):
 
 | config | time (median) | video bitrate | VMAF mean | VMAF min | `cards` scene |
 |---|---:|---:|---:|---:|---:|
@@ -52,6 +53,7 @@ Remotion is a dev dependency of `bench/` only (its own `package.json`), never of
 cd bench
 npm install                       # Remotion 4.0.533 + React 19.1.0, for this folder only
 node run.mjs                      # generates assets, 3 rounds of all configs, lossless references, VMAF/SSIM/PSNR
+node run.mjs --quality none        # time and size only (no lossless references, no libvmaf needed)
 ```
 
 On Windows, GPU Chrome needs an interactive session. We started `run.mjs` from a scheduled task. Over SSH, Chrome cannot create a

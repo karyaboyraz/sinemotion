@@ -1,0 +1,51 @@
+name: Benchmark result
+description: Share sinemotion (and Remotion) numbers from your hardware.
+title: "[bench] <GPU> / <OS>"
+labels: [benchmark]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for measuring! Run `cd bench && npm install && node run.mjs` (or `node run.mjs --quality none` for time and size only,
+        which works without libvmaf). Paste the summary and attach `bench/out/results.json` if you can.
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware
+      placeholder: "GPU + driver, CPU, RAM"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS
+      placeholder: "Windows 11 24H2 / Ubuntu 24.04 / macOS 15 …"
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: "sinemotion commit, Chrome version, Remotion version, Node, ffmpeg"
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      placeholder: "node run.mjs --quality none --runs 3"
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Results
+      description: The time / bitrate (/ VMAF) lines from the run log.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything unusual (software GL, other apps running, errors).

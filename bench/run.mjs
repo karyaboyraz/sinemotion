@@ -6,7 +6,7 @@
 //
 // Configs: nm-hw / nm-sw = sinemotion --encoder hardware|software (4 tabs; VBR target w*h*fps*0.26 bit/s, src/engine.ts)
 //          rm-c<N>[-angle][-br] = Remotion --concurrency=N [--gl=angle] [--video-bitrate = the first render's measured video bitrate]
-// Needs: Node 22.6+, ffmpeg with libvmaf on PATH (or FFMPEG_PATH), Chrome 157+ for sinemotion, a GPU.
+// Needs: Node 22.6+, ffmpeg on PATH (or FFMPEG_PATH; with libvmaf unless --quality none), Chrome 157+ for sinemotion, a GPU.
 // Before every run it waits until no other Chrome/ffmpeg/render process is running (they skew the numbers).
 import {spawn, spawnSync} from 'node:child_process';
 import fs from 'node:fs';
@@ -38,7 +38,7 @@ const sh = (cmd, args, o = {}) => spawnSync(cmd, args, {encoding: 'utf8', maxBuf
 // ---------- environment ----------
 const ffv = sh(FF, ['-hide_banner', '-version']).stdout?.split('\n')[0];
 if (!ffv) throw new Error('ffmpeg not found');
-if (!/libvmaf/.test(sh(FF, ['-hide_banner', '-filters']).stdout)) throw new Error('ffmpeg has no libvmaf filter');
+if (QUALITY.length && !/libvmaf/.test(sh(FF, ['-hide_banner', '-filters']).stdout)) throw new Error('ffmpeg has no libvmaf filter (use --quality none to measure time and size only)');
 const rmCli = path.join(S.rmRoot, 'node_modules/@remotion/cli/remotion-cli.js');
 const rmVer = JSON.parse(fs.readFileSync(path.join(S.rmRoot, 'node_modules/remotion/package.json'), 'utf8')).version;
 const nmVer = JSON.parse(fs.readFileSync(path.join(HERE, '../package.json'), 'utf8')).version;

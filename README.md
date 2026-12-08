@@ -31,8 +31,14 @@ machine for both (RTX 3090 + Ryzen 9800X3D, Windows 11), median of the runs, eve
 | **sinemotion** 0.1 (default `--qp 23`) | **9.8 s** | 9.6 Mbit/s | **97.2** |
 | Remotion 4.0.533, fastest setting found (`--concurrency=16 --gl=angle`) | 34.9 s | 10.1 Mbit/s | 95.0 |
 
+sinemotion ran in Chrome 158, Remotion in its own pinned Chrome Headless Shell 149. VMAF scores each MP4 against
+its own engine's lossless PNG frames (sinemotion against sinemotion's, Remotion against Remotion's), so it measures what
+each video pipeline loses, not whether the two engines draw identical frames ([details](bench/RESULTS.md#results-quality)).
+
 The composition, the scripts and the raw numbers are in [`bench/`](bench/RESULTS.md); run them on
-your machine. One machine and one OS so far; numbers on other hardware will differ.
+your machine. One machine and one OS so far; numbers on other hardware will differ. Please post yours with the
+[benchmark result](https://github.com/karyaboyraz/sinemotion/issues/new?template=benchmark.yml) issue template; `node run.mjs --quality none` measures time and
+size only and works with an ffmpeg that has no libvmaf.
 
 ## Requirements
 
