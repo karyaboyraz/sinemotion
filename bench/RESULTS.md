@@ -131,18 +131,6 @@ Chrome Headless Shell 149 lay out the same words with different line breaks, so 
 scene (filters on high-frequency images) also differs (VMAF 69). The outputs are similar but not pixel-identical. The
 cross-engine scores are in the JSON (`ref` field).
 
-## Real 27-minute video (internal)
-
-**Not measured yet; next step.** The harness is ready in `bench/real/` (gitignored: it points at private project files).
-It renders yt-studio's 27 min 1440p documentary (48,945 frames) with both engines from the same source tree. For Remotion, the `novamotion`/`sinemotion`
-import is aliased to Remotion's own packages through webpack (`real/shim.ts`, `real/remotion.config.ts`).
-The Remotion side of this harness has not been run yet, so the first run may need a fix.
-
-```bash
-bench/real/deploy.sh   # copies yt-studio src + harness to D:\nm-bench-real, npm install, Remotion browser
-bench/real/run.sh      # sinemotion --encoder software ×2, then Remotion --concurrency=16 --gl=angle ×1; time + size only (--quality none)
-```
-
 ## Limits
 
 - One machine and one OS (Windows 11, RTX 3090, 9800X3D). Linux and macOS are not measured. On Windows, Remotion encodes on the CPU

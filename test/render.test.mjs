@@ -35,6 +35,17 @@ const vol = (a, b) => +/mean_volume: (-?[\d.]+)/.exec(ff('-ss', String(a), '-t',
 assert.ok(vol(0, 1.8) < -60, 'silence before the audio starts');
 assert.ok(vol(2.1, 2.45) > -30, 'tone during frames 60-74');
 assert.ok(vol(2.55, 2.95) < -60, 'silence after its sequence ends');
+// audio stops on its frame, not 5 ms late (alimiter's look-ahead delayed it and -t then cut the last 5 ms)
+const ab = spawnSync(FF, ['-v', 'error', '-i', out, '-map', '0:a', '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'], {maxBuffer: 1e8}).stdout;
+const mono = new Float32Array(ab.buffer.slice(ab.byteOffset, ab.byteOffset + ab.length));
+const end = (mono.findLastIndex((v) => Math.abs(v) > 0.01) + 1) / 48000;
+assert.ok(Math.abs(end - 2.5) < 0.002, `tone ends at ${end} s, want 2.5 s (frame 75)`);
+
+// --lufs keeps the full audio length (the audio of a looping Short must end where the video ends, not ~50 ms early) and reaches the target
+const lout = path.join(tmp, 'lufs.mp4');
+assert.equal(spawnSync(process.execPath, [path.join(HERE, '../cli.mjs'), 'render', path.join(HERE, 'fixture/video.tsx'), '-o', lout, '--public', pub, '--jobs', '2', '--lufs', '-14'], {stdio: 'inherit', timeout: T}).status, 0);
+const pcm = spawnSync(FF, ['-v', 'error', '-i', lout, '-map', '0:a', '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'], {maxBuffer: 1e8}).stdout;
+assert.ok(Math.abs(pcm.length / 4 / 48000 - 3) < 0.025, `--lufs audio length ${pcm.length / 4 / 48000} s, want 3 s`);
 
 // --audio-only: same mix without drawing or encoding
 const wav = path.join(tmp, 'audio.wav');

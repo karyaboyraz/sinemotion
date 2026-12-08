@@ -325,18 +325,22 @@ function mix(records, fps, A, B, video, out, dbg = () => {}) {
 		}
 	}
 	dbg(`decoded + summed ${used} clips`);
-	const T = ((B - A) / fps).toFixed(4);
+	const T = ((B - A) / fps).toFixed(6);
 	if (!used) { if (!video) throw new Error('--audio-only: the composition has no audible <Audio>/<Video>'); run(['-v', 'error', '-y', ...video.in, '-c', 'copy', ...video.tags, out]); return; }
 	const wav = path.join(work, 'mix.wav');
 	const head = Buffer.alloc(44);   // 32-bit float WAV
 	head.write('RIFF', 0); head.writeUInt32LE(36 + buf.byteLength, 4); head.write('WAVEfmt ', 8); head.writeUInt32LE(16, 16); head.writeUInt16LE(3, 20); head.writeUInt16LE(2, 22);
 	head.writeUInt32LE(SR, 24); head.writeUInt32LE(SR * 8, 28); head.writeUInt16LE(8, 32); head.writeUInt16LE(32, 34); head.write('data', 36); head.writeUInt32LE(buf.byteLength, 40);
 	fs.writeFileSync(wav, Buffer.concat([head, Buffer.from(buf.buffer)]));
-	let af = 'alimiter=limit=0.98:level=false';   // only touches samples that would clip
+	// latency=1: alimiter looks 5 ms ahead and otherwise delays its output by that much, so -t cut the last 5 ms (and audio lagged video)
+	let af = 'alimiter=limit=0.98:level=false:latency=1';   // only touches samples that would clip
 	const lufs = opt('lufs');
 	if (lufs) {
 		const m = JSON.parse(/\{[^{}]*"input_i"[^{}]*\}/s.exec(run(['-hide_banner', '-i', wav, '-af', `loudnorm=I=${lufs}:TP=-1.5:LRA=11:print_format=json`, '-f', 'null', '-']))[0]);
-		af = `loudnorm=I=${lufs}:TP=-1.5:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
+		// constant gain to the target (what loudnorm's linear mode does), then a peak limiter at -1.5 dBFS. Not the loudnorm filter itself:
+		// it resamples to 192 kHz and its flush is cut by -t, so the last ~65 ms of audio went missing (audible gap when a Short loops).
+		const gain = (+lufs - +m.input_i).toFixed(2);
+		af = `volume=${gain}dB,alimiter=limit=${(10 ** (-1.5 / 20)).toFixed(4)}:level=false:latency=1`;
 	}
 	// .mkv/.wav keep lossless PCM (for pipelines that master the audio afterwards); .mp4/.m4a get AAC
 	const ac = /\.(mkv|wav)$/i.test(out) ? ['-c:a', 'pcm_s16le'] : ['-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart'];
